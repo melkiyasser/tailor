@@ -1,4 +1,4 @@
-import { CVContentSchema, type CVContent, type GenerationContext } from '../schemas/index.js'
+import { CVContentSchema, type CVContent, type GenerationContext, type ExperienceSource } from '../schemas/index.js'
 import { callLLMStream, loadPrompt, MODELS, LLMError, parseJSON } from './client.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -13,7 +13,7 @@ export async function generateCV(
   onChunk?: (text: string) => void
 ): Promise<CVContent> {
   // Load main prompt + locale-specific rules + ATS rules
-  const prompt = loadPrompt('tailor-cv.v1', [
+  const prompt = loadPrompt('tailor-cv.v2', [
     'cv-rules-ats',
     `cv-rules-${ctx.language}`,
   ])
@@ -70,6 +70,7 @@ function buildCVUserMessage(ctx: GenerationContext): string {
       stack: pp.stack,
       scope: pp.scope,
     })),
+    experienceSources: buildExperienceSources(ctx),
     interviewAdditions: ctx.interviewAdditions,
     tweakInstructions: ctx.tweakInstructions,
     profile: {
@@ -86,4 +87,32 @@ function buildCVUserMessage(ctx: GenerationContext): string {
       missing: ctx.fit.dimensions.skillsAlignment.missing,
     },
   }, null, 2)
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BUILD EXPERIENCE SOURCES
+// Filters the tagged bullet pool by the detected archetype so Sonnet only sees
+// bullets relevant to this application. Bullets tagged [] or [all] always pass.
+// roleVariants gives Sonnet explicit title options to choose from.
+// ─────────────────────────────────────────────────────────────────────────────
+
+function buildExperienceSources(ctx: GenerationContext): ReturnType<typeof mapExperienceSource>[] | null {
+  if (!ctx.profile.experiences?.length) return null
+
+  return ctx.profile.experiences.map(exp => mapExperienceSource(exp, ctx.archetype))
+}
+
+function mapExperienceSource(exp: ExperienceSource, archetype: string) {
+  const candidateBullets = exp.bullets
+    .filter(b => b.archetypes.length === 0 || b.archetypes.includes(archetype) || b.archetypes.includes('all'))
+    .map(b => b.text)
+
+  return {
+    company: exp.company,
+    location: exp.location,
+    period: exp.period,
+    defaultRole: exp.defaultRole,
+    roleVariants: exp.roleVariants ?? null,
+    candidateBullets,
+  }
 }

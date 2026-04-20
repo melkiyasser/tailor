@@ -42,11 +42,35 @@ export type ProofPoint = z.infer<typeof ProofPointSchema>
 // Never edit manually — always rebuild with build-profile command
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPERIENCE SOURCE — tagged bullet pool parsed from cv.md ## Experience entries
+// Stored in SkillsCache so Sonnet can select bullets and role titles per archetype
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const ExperienceBulletSchema = z.object({
+  text: z.string(),
+  archetypes: z.array(z.string()),               // [] = always show (untagged or [all])
+})
+
+export const ExperienceSourceSchema = z.object({
+  company: z.string(),
+  location: z.string(),
+  period: z.string(),
+  defaultRole: z.string(),
+  roleVariants: z.record(z.string()).optional(), // { frontend: "...", fullstack: "..." }
+  bullets: z.array(ExperienceBulletSchema),
+  tags: z.array(z.string()),
+})
+
+export type ExperienceBullet = z.infer<typeof ExperienceBulletSchema>
+export type ExperienceSource = z.infer<typeof ExperienceSourceSchema>
+
 export const SkillsCacheSchema = z.object({
   builtAt: z.string(),                           // ISO date — staleness check
   stack: z.array(z.string()),                    // full deduplicated tech list
   yearsTotal: z.number(),
   proofPoints: z.array(ProofPointSchema),
+  experiences: z.array(ExperienceSourceSchema).optional(), // tagged bullet pool from ## Experience
   strengths: z.array(z.string()),
   softSkills: z.array(z.string()),
   languages: z.array(z.object({

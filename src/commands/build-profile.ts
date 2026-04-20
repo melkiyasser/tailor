@@ -6,10 +6,14 @@ import {
   readCVMarkdown,
   writeSkillsCache,
   appendProofPointToCV,
+  parseExperienceEntries,
+  parseProofPoints,
+  parseSkillCategories,
+  parseLanguages,
+  deriveStack,
 } from '../profile.js'
 import { callLLM, loadPrompt, MODELS, LLMError } from '../llm/client.js'
 import { formatProofPoint, formatProofPointMarkdown } from '../llm/interview.js'
-import { SkillsCacheSchema } from '../schemas/index.js'
 import { z } from 'zod'
 
 const args = process.argv.slice(2)
@@ -108,31 +112,57 @@ async function buildProfile(): Promise<void> {
   }
 
   // ── Step 3: Compress cv.md → skills-cache.json ────────────────────────────
+  // All structured data (proof points, experiences, skills, languages, stack)
+  // is parsed deterministically by TypeScript parsers — instant and lossless.
+  // The single LLM call handles only the 4 fields requiring analytical inference:
+  // strengths, softSkills, archetypes, yearsTotal.
   const compressSpinner = ora('Compressing profile...').start()
-
-  const compressPrompt = loadPrompt('compress-profile.v1')
 
   // Re-read cv.md in case interview added new proof points
   const updatedCV = readCVMarkdown()
-  const raw = await callLLM(MODELS.fast, compressPrompt, updatedCV, 0, 8192)
 
-  const result = SkillsCacheSchema.safeParse(raw)
-  if (!result.success) {
+  // TypeScript parsers run synchronously — no network, no tokens
+  const proofPoints = parseProofPoints(updatedCV)
+  const experiences = parseExperienceEntries(updatedCV)
+  const skillCategories = parseSkillCategories(updatedCV)
+  const languages = parseLanguages(updatedCV)
+  const stack = deriveStack(proofPoints)
+
+  // Single lean LLM call — outputs ~200 tokens (vs ~6000 previously)
+  const metaPrompt = loadPrompt('compress-meta.v1')
+  const rawMeta = await callLLM(MODELS.fast, metaPrompt, updatedCV, 0, 1024)
+
+  const MetaSchema = z.object({
+    strengths: z.array(z.string()),
+    softSkills: z.array(z.string()),
+    archetypes: z.array(z.string()),
+    yearsTotal: z.number(),
+  })
+
+  const metaResult = MetaSchema.safeParse(rawMeta)
+  if (!metaResult.success) {
     compressSpinner.fail()
     throw new LLMError(
-      `Profile compression returned invalid schema:\n${result.error.message}`
+      `Profile meta inference returned invalid schema:\n${metaResult.error.message}`
     )
   }
 
-  // Inject current timestamp
   const cache = {
-    ...result.data,
     builtAt: new Date().toISOString(),
+    stack,
+    yearsTotal: metaResult.data.yearsTotal,
+    proofPoints,
+    experiences,
+    strengths: metaResult.data.strengths,
+    softSkills: metaResult.data.softSkills,
+    languages,
+    archetypes: metaResult.data.archetypes,
+    skillCategories,
   }
 
   writeSkillsCache(cache)
   compressSpinner.succeed(
-    chalk.green(`skills-cache.json written — ${cache.proofPoints.length} proof points, ${cache.stack.length} stack items`)
+    chalk.green(`skills-cache.json written — ${cache.proofPoints.length} proof points, ${cache.experiences.length} experience entries, ${cache.stack.length} stack items`)
   )
 
   console.log(chalk.bold.green('\n✅ Profile ready\n'))

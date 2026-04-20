@@ -253,78 +253,95 @@ stack: Grafana, Prometheus, Kibana, Docker, Kubernetes
 ## Experience
 
 ### Rakuten France
-role: Software Engineer (Stage)
+role: Software Engineer (CDI)
+role_variants:
+  frontend: Frontend Engineer (CDI)
+  fullstack: Software Engineer (CDI)
+  devops: DevOps Engineer (CDI)
+  backend: Software Engineer (CDI)
 location: Paris, France
 period: Jan. 2025 – Présent
 tags: react, next.js, typescript, ci/cd, github-actions, llm, openai, monorepo, micro-frontend, storybook, jest, cypress, docker, kubernetes, grafana, prometheus, design-system, material-ui, java, spring-boot, helm, helmfile, jenkins, consul, sops, go-templating, gitops, kibana, rabbitmq
 bullets:
-  - Conçu et migré le pipeline CI/CD Jenkins → GitHub Actions du micro-frontend c2c-fo avec workflows parallèles PR/release et rollbacks automatisés sur 4+ environnements
-  - Migré le pipeline CI/CD Jenkins → GitHub Actions sur 30+ pipelines (build, test, scan, deploy) avec réduction du temps de build de 35 % et rollbacks automatisés multi-environnements
-  - Containerisé et déployé les applications Next.js sur Kubernetes via Helm charts écrits from scratch, avec gestion des values par environnement (dev / staging / prod)
-  - Architecturé la traduction LLM temps réel (OpenAI + Tolgee) pour le lancement international de la marketplace, avec impact estimé à 3M€ de revenus, incluant une solution de cache améliorant les performances de 10x
-  - Maintenu @rakutenfrance/mui (75+ composants) dans un monorepo Lerna et établi les standards de configuration cross-équipes sur les micro-frontends
-  - Réduit le runtime CI de 10 min à 2-3 min via une stratégie de test pyramid (Jest, Storybook interaction tests, Cypress E2E)
-  - Intégré des dashboards Grafana/Prometheus pour la supervision du système LLM en production
-  - Contribué au projet config-unified : migré c2c-fo (Next.js) et gateway (Java Spring Boot) depuis le système legacy Tatara vers Kubernetes via Helmfile — définition complète des values.yaml.gotmpl (resource limits, ConfigMaps, variables par env, injection de secrets SOPS)
-  - Géré les déploiements multi-environnements sur 15+ namespaces (dev, QA, staging, prod) via GitOps avec Helmfile et Go templating, incluant la gestion du système d'app-flipping par namespace
-  - Configuré la service discovery Consul avec health checks pour les services Docker et contribué aux pipelines GitHub Actions avec gates de promotion (Img2Prod)
-  - Suivi de la supervision des services en production via Grafana et Kibana (dashboards, logs applicatifs, alerting)
-  - Développé les APIs REST Java 17 / Spring Boot et interfaces Next.js / TypeScript SSR dans une architecture microservices de 50+ services (REST, RabbitMQ)
+  - [frontend,fullstack] Architecturé la traduction LLM temps réel (OpenAI + Tolgee) pour le lancement international de la marketplace, avec impact estimé à 3M€ de revenus, incluant une solution de cache Redis améliorant les performances de 10x
+  - [frontend,fullstack] Maintenu @rakutenfrance/mui (75+ composants MUI) dans un monorepo Lerna de ~50 packages, établissant les standards de configuration cross-équipes sur les micro-frontends
+  - [frontend,fullstack] Réduit le runtime CI de 10 min à 2-3 min via une stratégie de test pyramid (Jest, Storybook interaction tests, Cypress E2E) sur l'équipe C2C
+  - [frontend,fullstack,devops] Conçu et migré le pipeline CI/CD Jenkins → GitHub Actions du micro-frontend c2c-fo avec workflows parallèles PR/release et rollbacks automatisés sur 4+ environnements
+  - [devops] Containerisé et déployé les applications Next.js sur Kubernetes via Helm charts écrits from scratch, avec gestion des values par environnement (dev / staging / prod)
+  - [devops] Contribué au projet config-unified : migré c2c-fo (Next.js) et gateway (Java Spring Boot) depuis le système legacy Tatara vers Kubernetes via Helmfile — définition complète des values.yaml.gotmpl (resource limits, ConfigMaps, variables par env, injection de secrets SOPS)
+  - [devops] Géré les déploiements multi-environnements sur 15+ namespaces (dev, QA, staging, prod) via GitOps avec Helmfile et Go templating, incluant un système d'app-flipping par namespace
+  - [devops] Configuré la service discovery Consul avec health checks pour les services Docker et contribué aux pipelines GitHub Actions avec gates de promotion (Img2Prod)
+  - [devops,fullstack] Intégré des dashboards Grafana/Prometheus pour la supervision du système LLM en production et Kibana pour les logs applicatifs
+  - [backend,fullstack] Développé les APIs REST Java 17 / Spring Boot et interfaces Next.js / TypeScript SSR dans une architecture microservices de 50+ services (REST, RabbitMQ)
 
 ### Alwasaet
-role: Frontend Developer (Full-time, Remote)
+role: Full Stack Developer (Full-time, Remote)
+role_variants:
+  frontend: Frontend Developer (Full-time, Remote)
+  fullstack: Full Stack Developer (Full-time, Remote)
+  backend: Backend Developer (Full-time, Remote)
+  devops: Full Stack Developer (Full-time, Remote)
 location: Riyadh, Saudi Arabia
 period: Sep. 2023 – Sep. 2024
 tags: vue, typescript, tailwind, component-library, performance, profiling, swagger, rest-api, nestjs, postgresql, github-actions, docker, aws-ecr, aws-ecs, jest, supertest, redis, bull, eslint, prettier
 bullets:
-  - Développé des composants UI complexes pour la plateforme éducative d'ARAMCO (5 000+ utilisateurs/jour, multi-région)
-  - Créé une bibliothèque de composants partagés augmentant la vélocité de développement de 40% sur plusieurs équipes
-  - Identifié et résolu des goulots d'étranglement critiques via profiling sur une plateforme internationale
-  - Développé un service de notifications asynchrones via Bull / Redis, première expérience concrète de messaging distribué
-  - Établi les standards de qualité de code : code review, ESLint, Prettier, hooks pre-commit (Husky)
-  - Développé les APIs REST NestJS / TypeScript d'une plateforme de mise en relation professionnelle en architecture microservices (PostgreSQL)
-  - Conçu et mis en place les premiers pipelines GitHub Actions de l'entreprise : lint, tests automatisés (Jest / Supertest), build Docker, push ECR, déploiement ECS
----
+  - [frontend,fullstack] Développé des composants UI complexes pour la plateforme éducative d'ARAMCO (5 000+ utilisateurs/jour, multi-région) et créé une bibliothèque de composants partagés augmentant la vélocité de 40%
+  - [frontend,fullstack] Identifié et résolu des goulots d'étranglement critiques via profiling sur une plateforme internationale multi-région
+  - [frontend,fullstack] Établi les standards de qualité de code : code review, ESLint, Prettier, hooks pre-commit (Husky)
+  - [backend,fullstack] Développé les APIs REST NestJS / TypeScript d'une plateforme de mise en relation professionnelle en architecture microservices (PostgreSQL)
+  - [backend,fullstack] Développé un service de notifications asynchrones via Bull / Redis pour le messaging distribué
+  - [devops,fullstack,backend] Conçu et mis en place les premiers pipelines GitHub Actions de l'entreprise : lint, tests automatisés (Jest / Supertest), build Docker, push ECR, déploiement ECS
 
 ### LIRMM — Université de Montpellier
 role: Stagiaire Ingénieur R&D (Stage)
+role_variants:
+  backend: Stagiaire Ingénieur R&D — Backend & Infra (Stage)
+  devops: Stagiaire Ingénieur R&D — Kubernetes & Distributed Systems (Stage)
+  fullstack: Stagiaire Ingénieur R&D (Stage)
 location: Montpellier, France
 period: Fév. 2023 – Août 2023
 tags: kubernetes, helm, kafka, docker, spring-boot, spring-cloud, java, minikube, coredns, microservices, distributed-systems
 bullets:
-  - Première expérience Kubernetes hands-on : déploiement complet d'une stack distribuée (app + Kafka + Zookeeper + PostgreSQL) sur cluster local Minikube via Helm charts
-  - Migré une application microservices de Docker Compose + Spring Cloud (Eureka, Config Server, Zuul) vers Kubernetes, supprimant le service registry au profit de la service discovery native CoreDNS
-  - Migré les configurations applicatives (Spring Cloud Config) vers ConfigMaps et Secrets Kubernetes
-  - Introduit Apache Kafka (topics, consumer groups, Kafka Connect) pour découpler les microservices et remplacer les appels REST synchrones à fort couplage
+  - [devops,backend,fullstack] Première expérience Kubernetes hands-on : déploiement complet d'une stack distribuée (app + Kafka + Zookeeper + PostgreSQL) sur cluster local Minikube via Helm charts
+  - [devops,backend,fullstack] Migré une application microservices de Docker Compose + Spring Cloud (Eureka, Config Server, Zuul) vers Kubernetes, supprimant le service registry au profit de la service discovery native CoreDNS
+  - [devops,backend,fullstack] Migré les configurations applicatives (Spring Cloud Config) vers ConfigMaps et Secrets Kubernetes
+  - [backend,fullstack,devops] Introduit Apache Kafka (topics, consumer groups, Kafka Connect) pour découpler les microservices et remplacer les appels REST synchrones à fort couplage
   - Rédigé la documentation d'architecture et présenté les résultats à l'équipe de recherche du laboratoire
----
+
 ### Porsay — Plateforme logistique de livraison
 role: Backend Developer (Freelance)
+role_variants:
+  backend: Backend Developer (Freelance)
+  fullstack: Full Stack Developer (Freelance)
+  devops: Backend Developer (Freelance)
 location: Paris, France
 period: Sep. 2023 – Août 2024
 tags: node.js, typescript, express, postgresql, redis, rest-api, docker, github-actions, jest, supertest, swagger, openapi, cron, jwt, prisma, aws-s3
 bullets:
-  - Développé et maintenu les APIs REST Express / TypeScript du core logistique : création de colis, suivi de statut (pickup → transit → delivered → failed), gestion des transporteurs et des adresses pour 1 000+ expéditions/jour
-  - Implémenté l'authentification et les autorisations (JWT + refresh tokens, middleware de rôles client/admin/transporteur) et mis en place un rate limiting par API key pour les intégrateurs e-commerce
-  - Développé un service de génération d'étiquettes PDF (bon de transport, code-barres GS1-128) avec archivage AWS S3 et liens signés temporaires pour le téléchargement transporteur
-  - Conçu un moteur de règles de routage automatique affectant les colis aux bons transporteurs (Colissimo, Chronopost, DPD) selon le poids, la destination et les SLAs contractuels
-  - Mis en place des jobs planifiés (cron) pour la relance des livraisons en échec, la purge des données expirées et l'envoi des rapports quotidiens d'activité par email
-  - Mis en place les pipelines GitHub Actions : tests automatisés (Jest / Supertest), lint, build Docker, déploiement avec base PostgreSQL éphémère in CI
+  - [backend,fullstack] Développé et maintenu les APIs REST Express / TypeScript du core logistique : création de colis, suivi de statut (pickup → transit → delivered → failed) pour 1 000+ expéditions/jour
+  - [backend,fullstack] Implémenté l'authentification JWT + refresh tokens avec middleware de rôles (client/admin/transporteur) et rate limiting par API key pour les intégrateurs e-commerce
+  - [backend,fullstack] Développé un service de génération d'étiquettes PDF (bon de transport, code-barres GS1-128) avec archivage AWS S3 et liens signés temporaires
+  - [backend,fullstack] Conçu un moteur de règles de routage automatique affectant les colis aux transporteurs (Colissimo, Chronopost, DPD) selon le poids, la destination et les SLAs contractuels
+  - [backend,fullstack] Mis en place des jobs planifiés (cron) pour la relance des livraisons en échec, la purge des données expirées et l'envoi des rapports quotidiens
+  - [devops,backend,fullstack] Mis en place les pipelines GitHub Actions : tests automatisés (Jest / Supertest), lint, build Docker, déploiement avec base PostgreSQL éphémère in CI
 
 ### Lasting Dynamics
 role: Frontend Developer (Freelance, remote)
+role_variants:
+  frontend: Frontend Developer (Freelance, remote)
+  mobile: React Native Developer (Freelance, remote)
+  fullstack: Frontend & Mobile Developer (Freelance, remote)
 location: Spain
 period: Mar. 2022 – Juil. 2023
 tags: react, react-native, typescript, react-navigation, react-query, styled-components, jest, react-testing-library, storybook, figma, rest-api, expo, ios, android
 bullets:
-  - Développé les écrans principaux de l'application mobile React Native (iOS + Android) : onboarding, home feed, fiche détail service, panier, et suivi de commande — à partir des maquettes Figma fournies par le designer
-  - Participé aux sessions de design review avec le designer et le PM pour challenger la faisabilité technique des maquettes et proposer des ajustements d'UX avant le développement
-  - Intégré les APIs REST backend (Node.js) en coordination avec l'équipe backend : alignement sur les contrats de données, remontée des cas limites non couverts, et gestion des états loading/error/empty dans l'UI
-  - Écrit les tests unitaires et de composants (Jest + React Testing Library) sur les composants clés — première expérience de TDD sur quelques features en binôme avec un senior
-  - Documenté les composants UI réutilisables dans Storybook (Button, Card, InputField, BottomSheet) pour faciliter la réutilisation cross-features
-  - Corrigé des bugs remontés par QA et production : problèmes de navigation (React Navigation), gestion du clavier sur iOS, et comportements de scroll sur Android
+  - [mobile,frontend,fullstack] Développé les écrans principaux de l'application mobile React Native (iOS + Android) : onboarding, home feed, fiche détail service, panier, et suivi de commande — à partir des maquettes Figma
+  - [frontend,mobile,fullstack] Participé aux sessions de design review avec le designer et le PM pour challenger la faisabilité technique et proposer des ajustements d'UX avant le développement
+  - [frontend,mobile,fullstack] Intégré les APIs REST backend (Node.js) en coordination avec l'équipe backend : alignement sur les contrats de données et gestion des états loading/error/empty dans l'UI
+  - [frontend,mobile,fullstack] Écrit les tests unitaires et de composants (Jest + React Testing Library) sur les composants clés avec approche TDD sur plusieurs features
+  - [frontend,mobile,fullstack] Documenté les composants UI réutilisables dans Storybook (Button, Card, InputField, BottomSheet) pour faciliter la réutilisation cross-features
+  - [mobile,frontend] Corrigé des bugs remontés par QA et production : problèmes de navigation (React Navigation), gestion du clavier iOS, et comportements de scroll Android
   - Participé activement aux cérémonies agiles : daily standup, sprint planning, refinement, et rétrospectives — avec contribution à l'estimation des tickets via story points
----
 
 ## Skills
 

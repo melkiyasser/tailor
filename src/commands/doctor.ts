@@ -132,8 +132,8 @@ check(
 
 // ── 8. prompts directory ──────────────────────────────────────────────────────
 const promptsExist = [
-  'extract-jd.v1.md', 'score-fit.v1.md', 'tailor-cv.v1.md',
-  'cover-letter.v1.md', 'ats-check.v1.md', 'compress-profile.v1.md',
+  'extract-jd.v1.md', 'score-fit.v1.md', 'tailor-cv.v2.md',
+  'cover-letter.v3.md', 'ats-check.v1.md', 'compress-meta.v1.md',
   'interview-jd.v1.md', 'interview-profile.v1.md', 'format-proof-point.v1.md',
 ].every(f => existsSync(join(cwd, 'prompts', f)))
 check(

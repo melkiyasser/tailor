@@ -142,6 +142,60 @@ Mitigated by dedup check on JD hash.
 
 ---
 
+## 2026-04-20 — Cover letter v3: reader address, human fit, gap-aware tone
+
+**Decision:** `cover-letter.v3.md` + updated locale partials. The model must address the recruiter
+with you/vous (especially paragraph 1), may show grounded pride in the proof paragraph, and must
+write each body paragraph as one coherent flow rather than disconnected staccato sentences. When
+`fitScore` < 3.5 or `skillsMissing` is substantive, the letter may include honest motivation and
+learning appetite without inventing skills. French partials stress human / cultural fit alongside
+technical fit.
+
+**Why:** v2 fixed AI-ish patterns but read cold. Real letters talk to one reader, blend ideas in a
+paragraph, and (when relevant) acknowledge gaps with credible motivation. French hiring still
+weights soft skills and team fit heavily.
+
+**Tradeoff:** Slightly longer letters allowed (220-300 words) when human fit needs space.
+
+---
+
+## 2026-04-20 — Tagged bullet pool in cv.md experience entries
+
+**Decision:** Each `## Experience` entry in cv.md carries a pool of bullets tagged with archetype
+prefixes (`[frontend]`, `[backend]`, `[devops]`, `[fullstack]`, `[mobile]`, `[all]`). Untagged
+bullets always show. Entries also carry an optional `role_variants` block mapping archetypes to
+appropriate role titles. This data is parsed into `SkillsCache.experiences` by `compress-profile.v2`.
+The CV generation step (`tailor-cv.v2`) filters bullets to the target archetype and picks the
+right role title variant before selecting the final 4 bullets per entry.
+
+**Why:** The experience bullets in cv.md were previously a dead zone — parsed into nothing and
+never sent to Sonnet. Sonnet was reconstructing the experience section from scratch by inferring
+company names from proof point context strings. This was fragile and blocked two real needs:
+1. Applying for a backend or devops role while your official title says "Frontend Engineer" — the
+   title is now swapped to the archetype-appropriate variant automatically.
+2. Reusing carefully written, quantified bullets (like "10x cache performance") without relying on
+   Sonnet to regenerate them from proof point summaries.
+
+**Mechanics:**
+- `compress-profile.v2.md` parses `[tag]` prefixes and `role_variants:` YAML blocks per entry.
+- `buildCVUserMessage` filters `candidateBullets` to the detected archetype before sending to Sonnet.
+- `tailor-cv.v2.md` instructs Sonnet: pick `roleVariants[archetype]` for title, select top 4 from
+  `candidateBullets`, fall back to proof-point-based generation if `experienceSources` is null.
+- Bullets with no tag or `[all]` always pass the filter — use these for universal achievements.
+
+**Tag vocabulary:** `frontend`, `backend`, `fullstack`, `devops`, `mobile`, `all`
+Multi-tag: `[frontend,fullstack]` means "include this bullet when applying for either archetype".
+
+**Tradeoff:** Tagging is a maintenance burden — new bullets must be consciously tagged.
+Untagged = always shown, which is a safe default (you just see more bullets in the pool and
+Sonnet still picks the 4 most relevant). The system degrades gracefully: if no experiences
+are in the cache, Sonnet falls back to proof-point generation as before.
+
+**Revisit if:** Tag matching becomes too coarse for very specialized roles. At that point,
+add semantic embedding similarity on bullets (Phase 3 item).
+
+---
+
 ## 2026-04-19 — selectProofPoints as pure function, no LLM
 
 **Decision:** Proof point selection uses tag-based scoring, not semantic similarity.

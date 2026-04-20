@@ -11,7 +11,7 @@ export async function generateCover(
   ctx: GenerationContext,
   onChunk?: (text: string) => void
 ): Promise<string> {
-  const prompt = loadPrompt('cover-letter.v1', [
+  const prompt = loadPrompt('cover-letter.v3', [
     `cover-rules-${ctx.language}`,
   ])
 
@@ -56,5 +56,8 @@ function buildCoverUserMessage(ctx: GenerationContext): string {
     tweakInstructions: ctx.tweakInstructions,
     candidateName: ctx.prefs.name,
     fitScore: ctx.fit.overall,
+    fitGrade: ctx.fit.grade,
+    skillsMatched: ctx.fit.dimensions.skillsAlignment.matched,
+    skillsMissing: ctx.fit.dimensions.skillsAlignment.missing,
   }, null, 2)
 }

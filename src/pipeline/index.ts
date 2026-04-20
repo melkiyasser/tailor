@@ -281,7 +281,7 @@ export async function run(options: RunOptions): Promise<void> {
   const dir = ensureOutputDir(id)
 
   const promptVersions: Record<string, string> = {
-    extract: 'v1', score: 'v1', cv: 'v1', cover: 'v1', ats: 'v1',
+    extract: 'v1', score: 'v1', cv: 'v2', cover: 'v3', ats: 'v1',
   }
 
   const contextMd = buildContextMd({
