@@ -1,0 +1,42 @@
+Senior Frontend Engineer — Doctolib (Paris, Hybrid)
+
+À propos de Doctolib
+Doctolib est la plateforme de santé numérique leader en Europe, avec plus de 80 millions de patients et 300 000 professionnels de santé en France, Allemagne et Italie. Nous construisons des produits qui améliorent concrètement l'accès aux soins.
+
+Le poste
+Nous recherchons un(e) Senior Frontend Engineer pour rejoindre notre équipe Patient Experience (8 ingénieurs). Vous serez responsable du développement et de l'optimisation de notre interface de prise de rendez-vous, utilisée par 5 millions de patients par semaine.
+
+Responsabilités
+- Développer et maintenir des composants React hautement performants dans un contexte de fort trafic
+- Contribuer à notre design system utilisé par 12 équipes produit
+- Améliorer les Core Web Vitals et les métriques de performance (LCP, FID, CLS)
+- Participer aux revues de code et mentorer les ingénieurs junior de l'équipe
+- Collaborer étroitement avec les designers, PMs et équipes backend
+- Contribuer aux décisions d'architecture frontend
+
+Stack technique
+- React 18, TypeScript, Next.js
+- GraphQL (Apollo Client)
+- Jest, React Testing Library, Playwright
+- Figma, Storybook
+- GitHub Actions, Docker
+
+Profil recherché
+- 4+ ans d'expérience en développement frontend
+- Maîtrise avancée de React et TypeScript
+- Expérience avec les outils de performance web (Lighthouse, WebPageTest)
+- Connaissance de GraphQL appréciée
+- Expérience avec les design systems
+- Capacité à travailler en autonomie dans un environnement agile
+- Anglais professionnel (équipe internationale)
+
+Ce que nous offrons
+- Salaire : 65 000 – 80 000 € brut annuel selon expérience
+- Télétravail hybride : 3 jours bureau / 2 jours remote (Paris 10e)
+- Tickets restaurant, mutuelle, BSPCE
+- Budget formation annuel de 2 000 €
+- MacBook Pro M3
+
+Pour postuler
+Envoyez votre CV et un message de motivation à careers@doctolib.fr
+Référence : SFE-2026-042

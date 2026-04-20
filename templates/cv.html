@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="{{language}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{contact.name}} — {{contact.title}}</title>
+  <style>
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Variables (Awesome-CV palette) ─────────────────── */
+    :root {
+      --color-accent:  #0395DE;   /* Awesome-CV default blue */
+      --color-dark:    #212121;
+      --color-mid:     #424242;
+      --color-light:   #757575;
+      --color-rule:    #B0BEC5;
+      --font-main:     'Helvetica Neue', Arial, sans-serif;
+      --page-width:    794px;     /* A4 at 96dpi */
+      --page-padding:  40px 50px;
+    }
+
+    /* ── Page ────────────────────────────────────────────── */
+    body {
+      font-family: var(--font-main);
+      font-size: 10pt;
+      color: var(--color-mid);
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: var(--page-width);
+      margin: 0 auto;
+      padding: var(--page-padding);
+      background: #fff;
+    }
+
+    /* ── Header ─────────────────────────────────────────── */
+    /* Single column — ATS-safe, no columns/tables */
+    .header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 18px;
+    }
+
+    .header__name {
+      font-size: 28pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header__title {
+      font-size: 12pt;
+      font-weight: 300;
+      color: var(--color-accent);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header__contact {
+      margin-top: 10px;
+      font-size: 9pt;
+      color: var(--color-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+    }
+
+    .header__contact a {
+      color: var(--color-light);
+      text-decoration: none;
+    }
+
+    .header__contact span::before {
+      content: '·';
+      margin-right: 16px;
+      color: var(--color-rule);
+    }
+
+    .header__contact span:first-child::before {
+      content: none;
+    }
+
+    /* ── Section ─────────────────────────────────────────── */
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section__title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    /* ── Summary (cvparagraph equivalent) ───────────────── */
+    .summary__text {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.6;
+    }
+
+    /* ── Entry (cventries equivalent) ───────────────────── */
+    .entry {
+      margin-bottom: 10px;
+    }
+
+    .entry__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .entry__left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry__role {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .entry__org {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-top: 1px;
+    }
+
+    .entry__right {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .entry__location {
+      font-size: 9pt;
+      color: var(--color-light);
+      font-style: italic;
+    }
+
+    .entry__period {
+      font-size: 9pt;
+      color: var(--color-light);
+      margin-top: 1px;
+    }
+
+    .entry__bullets {
+      margin-top: 4px;
+      padding-left: 14px;
+      list-style: none;
+    }
+
+    .entry__bullets li {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.5;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .entry__bullets li::before {
+      content: '▸';
+      color: var(--color-accent);
+      position: absolute;
+      left: -12px;
+      font-size: 8pt;
+      top: 1px;
+    }
+
+    /* ── Skills (cvskills equivalent) ───────────────────── */
+    .skills__row {
+      display: flex;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+
+    .skills__category {
+      font-weight: 700;
+      color: var(--color-dark);
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .skills__list {
+      color: var(--color-mid);
+      flex: 1;
+    }
+
+    /* ── Honor (cvhonors equivalent) ────────────────────── */
+    .honor {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .honor__name {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-dark);
+      flex: 1;
+    }
+
+    .honor__issuer {
+      font-size: 9pt;
+      color: var(--color-accent);
+      margin: 0 12px;
+    }
+
+    .honor__date {
+      font-size: 9pt;
+      color: var(--color-light);
+      flex-shrink: 0;
+    }
+
+    /* ── Print ───────────────────────────────────────────── */
+    @media print {
+      body { margin: 0; }
+      .page { width: 100%; padding: 20px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__name">{{contact.name}}</div>
+      <div class="header__title">{{contact.title}}</div>
+      <div class="header__contact">
+        {{#if contact.email}}<span>{{contact.email}}</span>{{/if}}
+        {{#if contact.phone}}<span>{{contact.phone}}</span>{{/if}}
+        {{#if contact.location}}<span>{{contact.location}}</span>{{/if}}
+        {{#if contact.linkedin}}<span><a href="https://{{contact.linkedin}}">{{contact.linkedin}}</a></span>{{/if}}
+        {{#if contact.github}}<span><a href="https://{{contact.github}}">{{contact.github}}</a></span>{{/if}}
+        {{#if contact.website}}<span><a href="{{contact.website}}">{{contact.website}}</a></span>{{/if}}
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    {{#if summary}}
+    <section class="section">
+      <div class="section__title">Summary</div>
+      <p class="summary__text">{{summary}}</p>
+    </section>
+    {{/if}}
+
+    <!-- EXPERIENCE -->
+    {{#if experience}}
+    <section class="section">
+      <div class="section__title">Work Experience</div>
+      {{#each experience}}
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">{{role}}</span>
+            <span class="entry__org">{{company}}</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">{{location}}</div>
+            <div class="entry__period">{{period}}</div>
+          </div>
+        </div>
+        {{#if bullets}}
+        <ul class="entry__bullets">
+          {{#each bullets}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <!-- SKILLS -->
+    {{#if skills}}
+    <section class="section">
+      <div class="section__title">Skills</div>
+      {{#each skills}}
+      <div class="skills__row">
+        <span class="skills__category">{{category}}</span>
+        <span class="skills__list">{{skills}}</span>
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <!-- PROJECTS -->
+    {{#if projects}}
+    <section class="section">
+      <div class="section__title">Projects</div>
+      {{#each projects}}
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">{{name}}</span>
+            {{#if role}}<span class="entry__org">{{role}}</span>{{/if}}
+          </div>
+          <div class="entry__right">
+            {{#if period}}<div class="entry__period">{{period}}</div>{{/if}}
+            {{#if url}}<div class="entry__location">{{url}}</div>{{/if}}
+          </div>
+        </div>
+        {{#if bullets}}
+        <ul class="entry__bullets">
+          {{#each bullets}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <!-- CERTIFICATIONS -->
+    {{#if certifications}}
+    <section class="section">
+      <div class="section__title">Certifications</div>
+      {{#each certifications}}
+      <div class="honor">
+        <span class="honor__name">{{name}}</span>
+        <span class="honor__issuer">{{issuer}}</span>
+        <span class="honor__date">{{date}}</span>
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <!-- EDUCATION -->
+    {{#if education}}
+    <section class="section">
+      <div class="section__title">Education</div>
+      {{#each education}}
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">{{degree}}</span>
+            <span class="entry__org">{{institution}}</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">{{location}}</div>
+            <div class="entry__period">{{period}}</div>
+          </div>
+        </div>
+        {{#if bullets}}
+        <ul class="entry__bullets">
+          {{#each bullets}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <!-- PRESENTATIONS -->
+    {{#if presentations}}
+    <section class="section">
+      <div class="section__title">Presentations</div>
+      {{#each presentations}}
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">{{role}}</span>
+            <span class="entry__org">{{event}}</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">{{location}}</div>
+            <div class="entry__period">{{date}}</div>
+          </div>
+        </div>
+        {{#if bullets}}
+        <ul class="entry__bullets">
+          {{#each bullets}}
+          <li>{{this}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
+  </div>
+</body>
+</html>

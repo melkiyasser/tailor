@@ -1,0 +1,73 @@
+Frontend Engineer — Hivebrite (Paris, Hybrid)
+
+About Hivebrite
+Hivebrite is an all-in-one community management and engagement platform. Mission: provide organizations with tools to create impactful communities. SaaS platform serving 1,000+ customers worldwide across higher education, non-profit, and corporate sectors — including Boeing, Obama Foundation, Harvard Business School, WWF, National Academy of Sciences, University of Notre Dame, Imperial College London, British Heart Foundation, Le Wagon Alumni.
+Founded 2015. 170+ employees across Paris, New York, UK, and Sydney. 30+ nationalities.
+Awards: Best Hybrid Place to Work (BuiltIn US), HappyIndex at Work (France).
+
+The Role
+Join the Discoverability Squad (cross-functional: Product, Design, Back-end, QA).
+Develop and maintain front-end features on Live Feed, Search, and content discovery modules, including the frontend layer of AI-driven experiences: ranked feeds, contextual suggestions, and relevance signals.
+
+Responsibilities
+
+Product Development
+- Develop and maintain frontend features on Live Feed, Search, and content discovery modules
+- Build the frontend layer of AI-driven experiences: ranked feeds, contextual suggestions, relevance signals
+- Work closely with PM, Designer, and Backend Developers within the squad
+- Participate in agile ceremonies: sprint planning, code reviews, retrospectives
+
+Quality & Standards
+- Follow and contribute to Frontend Guidelines (component structure, hooks, testing)
+- Write unit tests (Jest, React Testing Library) and contribute to E2E coverage
+- Participate in collaborative, AI-assisted code reviews focused on long-term maintainability
+
+Technical Contribution
+- Shape front-end architecture decisions: migration sequencing, state management patterns, library adoption
+- Contribute to the shared Design System (styled-components, Storybook)
+- Drive continuous improvement of frontend practices (ESLint, Prettier, TypeScript)
+- Use AI tooling as a native part of daily workflow (Cursor, Claude Code, Gemini)
+
+Product & Design Collaboration
+- Participate in product discoveries (FOCUSED Discovery) to challenge specs from a technical feasibility standpoint
+- Propose UX/UI improvements in collaboration with designers
+
+Required Skills
+- 4+ years of experience in a similar position
+- React (advanced — hooks, state management)
+- TypeScript
+- Styled Components
+- TailwindCSS
+- Testing: Jest, React Testing Library
+- Git / GitHub, CI/CD
+
+Nice to Have
+- Next.js (migrations currently in progress within the team)
+- Storybook
+- ESLint / Prettier
+- React Native (for interaction with the Mobile squad)
+- Design systems and atomic design principles
+
+Soft Skills
+- Autonomous within a cross-functional agile squad
+- Product mindset, attention to UI/UX detail
+- Collaborative, knowledge-sharing culture
+- Comfortable with large existing codebases (monolith + React SPA)
+
+Stack / Tooling
+React, TypeScript, Styled Components, TailwindCSS, Next.js (migration in progress), Jest, React Testing Library, Storybook, ESLint, Prettier, GitHub Actions, Cursor, Claude Code, Gemini
+
+Contract & Perks
+- Location: Paris HQ (rooftop, pool, gym) + remote-friendly
+- Flexible schedule, 1–12 weeks Nomad/year, ~2 weeks RTT
+- Alan health coverage (vision, dental), Swile lunch vouchers, Navigo 100%
+- Latest Apple gear + €200 remote setup budget
+- Moka Care mental health support
+- 1 paid volunteer day, birthday off
+- Salary aligned with market standards (not specified)
+
+Recruitment Process
+1. Call with Maxime (HR) — 45 min
+2. Interview with Loëck (Engineering Manager) — 60 min
+3. Technical case with 2 team members — 90 min
+4. Interview with Tarek (CPTO) — 60 min

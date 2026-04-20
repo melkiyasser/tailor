@@ -1,0 +1,19 @@
+{
+  "name": "Yassine KHAROUBI",
+  "targetRoles": [
+    "Frontend Engineer",
+    "Senior Frontend Engineer",
+    "Lead Frontend Engineer",
+    "Fullstack Engineer",
+    "Software Engineer"
+  ],
+  "salaryMin": 40000,
+  "salaryMax": 75000,
+  "locations": ["Paris", "Remote"],
+  "remotePolicy": "hybrid",
+  "workLanguages": ["fr", "en"],
+  "noticePeriod": "1 mois",
+  "excludeCompanies": [],
+  "seniorityTarget": ["mid", "senior"],
+  "archetypes": ["frontend", "fullstack"]
+}

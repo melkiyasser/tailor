@@ -1,0 +1,57 @@
+# career-ops-fr — LLM Rules
+
+## Read first
+Always read CLAUDE.md before starting work on this project.
+Always read src/schemas/index.ts to understand the data model.
+
+## Architecture rules — never break these
+
+- All LLM calls go through src/llm/client.ts — never instantiate Anthropic directly
+- All Zod schemas live in src/schemas/index.ts — never define inline schemas elsewhere
+- Tracker writes always go through src/tracker.ts — never write tracker.json directly
+- Profile reads always go through src/profile.ts — staleness guard must always run
+- File writes always use writeAtomic() from src/output.ts
+- Haiku for extractive/analytical tasks, Sonnet for generative — see MODELS in client.ts
+- Every LLM response must be validated with Zod before any downstream step runs
+- GenerationContext is assembled once in pipeline/context.ts — never re-read files mid-generation
+
+## Model routing
+
+Fast (Haiku): extract, score, gap detection, interview questions, ATS check, proof point formatting
+Smart (Sonnet): CV generation, cover letter — outputs that ship to humans
+
+## Code style
+
+- TypeScript strict mode — no `any`, no type assertions without justification
+- Named exports only — no default exports except in CLI entry points
+- Pure functions in src/pipeline/proofs.ts and src/pipeline/context.ts — keep them pure
+- Error handling: throw typed errors (LLMError, ProfileError, TrackerError, PipelineError)
+- All file writes are atomic: write to .tmp then rename — never write to final path directly
+- Comments on non-obvious decisions use // LLM-NOTE: prefix
+
+## Adding features
+
+1. New schema → src/schemas/index.ts
+2. New LLM call → new file in src/llm/, use MODELS constants from client.ts
+3. New prompt → new file in prompts/, start at v1, bump version on changes
+4. New command → new file in src/commands/, add to package.json scripts
+5. New file writes → use writeAtomic() from output.ts
+6. New tracker fields → update ApplicationRecordSchema in schemas, update tracker.ts
+7. Always update TODO.md and DECISIONS.md after significant changes
+
+## Prompts
+
+- Prompts are in prompts/*.md — treat them as code
+- Every prompt has a version in the filename (extract-jd.v1.md)
+- Bumping a prompt version = any change that produces meaningfully different output
+- Prompt version used is logged in tracker.json under promptVersions
+
+## What not to do
+
+- Do not add inline Zod schemas
+- Do not call anthropic.messages.create() outside of src/llm/client.ts
+- Do not write to tracker.json directly
+- Do not auto-modify profile/cv.md except via appendProofPointToCV()
+- Do not generate PDFs in the hot path — PDF is on-demand only
+- Do not remove the staleness check in src/profile.ts
+- Do not use console.log in library code — use chalk + ora in CLI commands only

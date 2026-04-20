@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+dist/
+
+# Secrets — never commit
+.env
+
+# Generated — rebuild with commands
+profile/skills-cache.json
+outputs/**/*.pdf
+
+# Runtime artifacts
+tracker.lock
+tracker.tmp.json
+*.tmp
+*.failed
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# ─────────────────────────────────────────────────────────────────
+# COMMIT THESE — they are your data
+# ─────────────────────────────────────────────────────────────────
+# tracker.json
+# profile/cv.md
+# profile/prefs.json
+# offers/*.txt
+# outputs/**/context.md
+# outputs/**/*.html

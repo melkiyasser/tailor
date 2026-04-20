@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yacine KHAROUBI — Senior Frontend Engineer</title>
+  <style>
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Variables (Awesome-CV palette) ─────────────────── */
+    :root {
+      --color-accent:  #0395DE;   /* Awesome-CV default blue */
+      --color-dark:    #212121;
+      --color-mid:     #424242;
+      --color-light:   #757575;
+      --color-rule:    #B0BEC5;
+      --font-main:     'Helvetica Neue', Arial, sans-serif;
+      --page-width:    794px;     /* A4 at 96dpi */
+      --page-padding:  40px 50px;
+    }
+
+    /* ── Page ────────────────────────────────────────────── */
+    body {
+      font-family: var(--font-main);
+      font-size: 10pt;
+      color: var(--color-mid);
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: var(--page-width);
+      margin: 0 auto;
+      padding: var(--page-padding);
+      background: #fff;
+    }
+
+    /* ── Header ─────────────────────────────────────────── */
+    /* Single column — ATS-safe, no columns/tables */
+    .header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 18px;
+    }
+
+    .header__name {
+      font-size: 28pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header__title {
+      font-size: 12pt;
+      font-weight: 300;
+      color: var(--color-accent);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header__contact {
+      margin-top: 10px;
+      font-size: 9pt;
+      color: var(--color-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+    }
+
+    .header__contact a {
+      color: var(--color-light);
+      text-decoration: none;
+    }
+
+    .header__contact span::before {
+      content: '·';
+      margin-right: 16px;
+      color: var(--color-rule);
+    }
+
+    .header__contact span:first-child::before {
+      content: none;
+    }
+
+    /* ── Section ─────────────────────────────────────────── */
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section__title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    /* ── Summary (cvparagraph equivalent) ───────────────── */
+    .summary__text {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.6;
+    }
+
+    /* ── Entry (cventries equivalent) ───────────────────── */
+    .entry {
+      margin-bottom: 10px;
+    }
+
+    .entry__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .entry__left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry__role {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .entry__org {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-top: 1px;
+    }
+
+    .entry__right {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .entry__location {
+      font-size: 9pt;
+      color: var(--color-light);
+      font-style: italic;
+    }
+
+    .entry__period {
+      font-size: 9pt;
+      color: var(--color-light);
+      margin-top: 1px;
+    }
+
+    .entry__bullets {
+      margin-top: 4px;
+      padding-left: 14px;
+      list-style: none;
+    }
+
+    .entry__bullets li {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.5;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .entry__bullets li::before {
+      content: '▸';
+      color: var(--color-accent);
+      position: absolute;
+      left: -12px;
+      font-size: 8pt;
+      top: 1px;
+    }
+
+    /* ── Skills (cvskills equivalent) ───────────────────── */
+    .skills__row {
+      display: flex;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+
+    .skills__category {
+      font-weight: 700;
+      color: var(--color-dark);
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .skills__list {
+      color: var(--color-mid);
+      flex: 1;
+    }
+
+    /* ── Honor (cvhonors equivalent) ────────────────────── */
+    .honor {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .honor__name {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-dark);
+      flex: 1;
+    }
+
+    .honor__issuer {
+      font-size: 9pt;
+      color: var(--color-accent);
+      margin: 0 12px;
+    }
+
+    .honor__date {
+      font-size: 9pt;
+      color: var(--color-light);
+      flex-shrink: 0;
+    }
+
+    /* ── Print ───────────────────────────────────────────── */
+    @media print {
+      body { margin: 0; }
+      .page { width: 100%; padding: 20px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__name">Yacine KHAROUBI</div>
+      <div class="header__title">Senior Frontend Engineer</div>
+      <div class="header__contact">
+        
+        
+        <span>Paris</span>
+        
+        
+        
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="section">
+      <div class="section__title">Summary</div>
+      <p class="summary__text">Ingénieur Frontend avec 4 ans d&#x27;expérience dans le développement React et TypeScript sur des applications à fort trafic. Maîtrise avancée de Next.js, des design systems et des stratégies de test frontend couvrant unit, composant et end-to-end. Expérience concrète sur les Core Web Vitals, l&#x27;optimisation de performance web et la conception de pipelines CI/CD avec GitHub Actions. À l&#x27;aise dans des environnements agiles où l&#x27;autonomie et la qualité sont des priorités.</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <div class="section__title">Work Experience</div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Ingénieur Frontend Senior</span>
+            <span class="entry__org">Rakuten France</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">Paris</div>
+            <div class="entry__period">2021 – présent</div>
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Conçu et implémenté une stratégie de test frontend complète (Jest, Storybook, Playwright) réduisant le temps d&#x27;exécution du pipeline CI de 10 minutes à 2–3 minutes sur l&#x27;ensemble de la C2C team.</li>
+          <li>Migré le pipeline CI/CD de Jenkins vers GitHub Actions pour le frontend Next.js, avec workflows parallèles, versioning sémantique et rollbacks automatisés sur 4+ environnements (dev, staging, QA, prod).</li>
+          <li>Maintenu un package de design system Material UI couvrant 75+ composants (Button, Dialog, ProductCard, Carousel) utilisés par plusieurs applications frontend au sein de l&#x27;organisation Rakuten France.</li>
+          <li>Livré les engagements de sprint de façon autonome en prenant en charge le cycle de vie complet des tickets — de la compréhension du besoin jusqu&#x27;à la livraison et l&#x27;itération — dans un environnement agile structuré.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <div class="section__title">Skills</div>
+      <div class="skills__row">
+        <span class="skills__category">Frontend</span>
+        <span class="skills__list">React, TypeScript, Next.js, JavaScript, Storybook, Playwright, Jest, React Testing Library, Vitest, HTML5, CSS3, Tailwind CSS, Sass, Redux, Zustand</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Performance &amp; Qualité</span>
+        <span class="skills__list">Core Web Vitals (LCP, FID, CLS), Lighthouse, Bundlephobia, Webpack, Vite, ESLint</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">DevOps &amp; CI/CD</span>
+        <span class="skills__list">GitHub Actions, Docker, Jenkins, Kubernetes, Helm, Linux, Nginx, AWS</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Backend &amp; APIs</span>
+        <span class="skills__list">GraphQL, Apollo Client, Node.js, NestJS, Express, REST API</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Bases de données</span>
+        <span class="skills__list">PostgreSQL, MySQL, MongoDB, Redis</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Outils</span>
+        <span class="skills__list">Figma, Git, VS Code</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <div class="section__title">Projects</div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Blog technique — Frontend Engineering</span>
+            
+          </div>
+          <div class="entry__right">
+            <div class="entry__period">2023 – présent</div>
+            
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Publié des articles techniques sur Next.js (10 000+ vues) et la migration ESLint (14 000+ vues), documentant des cas de production réels autour de la sécurité, des migrations d&#x27;écosystème et des patterns TypeScript.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <!-- EDUCATION -->
+
+    <!-- PRESENTATIONS -->
+
+  </div>
+</body>
+</html>

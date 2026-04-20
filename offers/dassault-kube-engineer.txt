@@ -1,0 +1,65 @@
+Ingénieur Développement Kubernetes — 3DS OUTSCALE / Dassault Systèmes (Vélizy-Villacoublay, On-site)
+
+About 3DS OUTSCALE
+3DS OUTSCALE is the sovereign and sustainable cloud brand of Dassault Systèmes, revealed in October 2022.
+Mission: operate all Dassault Systèmes Cloud solutions as a trusted, sovereign cloud provider.
+Part of Dassault Systèmes — a global scientific software company with 40+ years of strong growth, operating across multiple industries worldwide.
+The OUTSCALE Platform organization is responsible for defining and delivering the common foundations of all Dassault Systèmes Cloud services: standardized architecture, integrated cybersecurity controls, automated supervision and operations.
+Building Cloud Services on OUTSCALE Platform guarantees adoption of these pillars and enables worldwide deployment across all supported IaaS providers — without any adaptation required.
+
+The Role
+Join the Service Build team within OUTSCALE Platform, responsible for scheduling and orchestrating the deployment of Dassault Systèmes online (Cloud) services.
+Core mission: participate in the specification and development of new features for the Service Controller, with a focus on service security — enabling Cloud services across Dassault Systèmes to adopt best-in-class cybersecurity patterns.
+Work in close collaboration with development teams, Ops teams, and cybersecurity teams.
+
+Responsibilities
+
+Service Development
+- Participate in the development of deployment definitions for Dassault Systèmes services within the Kubernetes orchestrator
+- Integrate solutions into the Dassault Systèmes PaaS and evangelize them across the internal ecosystem
+- Analyze evolution requests, specify, implement, test, and support the production rollout of developed features
+- Technologies: Java, REST Web Services, Helm, Kubernetes
+
+Collaboration
+- Work closely with service developers and production teams
+- Contribute to security patterns adoption across Cloud services
+
+Required Skills
+- Bac+5 (Engineering degree or equivalent university degree)
+- 2+ years of development experience
+- Java (proficient — primary language)
+- Go
+- Linux
+- Distributed programming (required)
+- Microservice architecture: Docker, Kubernetes
+- REST services (prior experience building REST APIs)
+- Helm charts (knowledge is a plus)
+
+Nice to Have
+- Docker
+- Kubernetes (hands-on experience)
+- AWS
+- Virtualization
+
+Soft Skills
+- Curious, strong interest in recent cloud and distributed technologies
+- High adaptability, comfortable managing multiple projects in parallel in a dynamic environment
+- English proficiency — written and spoken
+
+Stack / Tooling
+Java, Go, Linux, Docker, Kubernetes, Helm, REST Web Services, AWS, Virtualization
+
+Contract & Perks
+- Location: Vélizy-Villacoublay (78) — near Paris
+- Contract: CDI (permanent)
+- Experience level: 0 to 3 years
+- Multicultural environment
+- Collaborative workplace focused on well-being and health
+- Commitment to diversity and inclusion
+- Dynamic career development policy: training plans, internal mobility
+
+Recruitment Process
+Not specified — apply via Dassault Systèmes careers portal.
+Ref ID: 546728
+Posted: April 3, 2026
+Product: OUTSCALE

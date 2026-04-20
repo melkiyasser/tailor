@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yassine KHAROUBI — Frontend Engineer</title>
+  <style>
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Variables (Awesome-CV palette) ─────────────────── */
+    :root {
+      --color-accent:  #0395DE;   /* Awesome-CV default blue */
+      --color-dark:    #212121;
+      --color-mid:     #424242;
+      --color-light:   #757575;
+      --color-rule:    #B0BEC5;
+      --font-main:     'Helvetica Neue', Arial, sans-serif;
+      --page-width:    794px;     /* A4 at 96dpi */
+      --page-padding:  40px 50px;
+    }
+
+    /* ── Page ────────────────────────────────────────────── */
+    body {
+      font-family: var(--font-main);
+      font-size: 10pt;
+      color: var(--color-mid);
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: var(--page-width);
+      margin: 0 auto;
+      padding: var(--page-padding);
+      background: #fff;
+    }
+
+    /* ── Header ─────────────────────────────────────────── */
+    /* Single column — ATS-safe, no columns/tables */
+    .header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 18px;
+    }
+
+    .header__name {
+      font-size: 28pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header__title {
+      font-size: 12pt;
+      font-weight: 300;
+      color: var(--color-accent);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header__contact {
+      margin-top: 10px;
+      font-size: 9pt;
+      color: var(--color-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+    }
+
+    .header__contact a {
+      color: var(--color-light);
+      text-decoration: none;
+    }
+
+    .header__contact span::before {
+      content: '·';
+      margin-right: 16px;
+      color: var(--color-rule);
+    }
+
+    .header__contact span:first-child::before {
+      content: none;
+    }
+
+    /* ── Section ─────────────────────────────────────────── */
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section__title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    /* ── Summary (cvparagraph equivalent) ───────────────── */
+    .summary__text {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.6;
+    }
+
+    /* ── Entry (cventries equivalent) ───────────────────── */
+    .entry {
+      margin-bottom: 10px;
+    }
+
+    .entry__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .entry__left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry__role {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .entry__org {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-top: 1px;
+    }
+
+    .entry__right {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .entry__location {
+      font-size: 9pt;
+      color: var(--color-light);
+      font-style: italic;
+    }
+
+    .entry__period {
+      font-size: 9pt;
+      color: var(--color-light);
+      margin-top: 1px;
+    }
+
+    .entry__bullets {
+      margin-top: 4px;
+      padding-left: 14px;
+      list-style: none;
+    }
+
+    .entry__bullets li {
+      font-size: 9.5pt;
+      color: var(--color-mid);
+      line-height: 1.5;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .entry__bullets li::before {
+      content: '▸';
+      color: var(--color-accent);
+      position: absolute;
+      left: -12px;
+      font-size: 8pt;
+      top: 1px;
+    }
+
+    /* ── Skills (cvskills equivalent) ───────────────────── */
+    .skills__row {
+      display: flex;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+
+    .skills__category {
+      font-weight: 700;
+      color: var(--color-dark);
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .skills__list {
+      color: var(--color-mid);
+      flex: 1;
+    }
+
+    /* ── Honor (cvhonors equivalent) ────────────────────── */
+    .honor {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .honor__name {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--color-dark);
+      flex: 1;
+    }
+
+    .honor__issuer {
+      font-size: 9pt;
+      color: var(--color-accent);
+      margin: 0 12px;
+    }
+
+    .honor__date {
+      font-size: 9pt;
+      color: var(--color-light);
+      flex-shrink: 0;
+    }
+
+    /* ── Print ───────────────────────────────────────────── */
+    @media print {
+      body { margin: 0; }
+      .page { width: 100%; padding: 20px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__name">Yassine KHAROUBI</div>
+      <div class="header__title">Frontend Engineer</div>
+      <div class="header__contact">
+        
+        
+        <span>Paris, France</span>
+        
+        
+        
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="section">
+      <div class="section__title">Summary</div>
+      <p class="summary__text">Frontend Engineer with 5 years of experience building production React and TypeScript applications across scaleup and enterprise environments. Advanced proficiency in React hooks, state management patterns, and component architecture — with a track record of shipping maintainable features inside cross-functional agile squads. Reduced CI runtime from 10 minutes to under 3 minutes by redesigning the test pyramid with Jest, Storybook, and Playwright. Comfortable owning frontend decisions in large existing codebases and integrating AI tooling natively into daily workflow.</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <div class="section__title">Work Experience</div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Frontend Engineer — C2C Squad</span>
+            <span class="entry__org">Rakuten France</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">Paris, France</div>
+            <div class="entry__period">2022 – Present</div>
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Designed and owned the React/TypeScript test strategy for the C2C micro-frontend, migrating component tests from Cypress to Storybook interaction tests and reducing CI runtime from 10 minutes to 2–3 minutes.</li>
+          <li>Migrated the full CI/CD pipeline from Jenkins to GitHub Actions, implementing parallel PR and release workflows with versioned rollbacks across 4+ environments (Docker, Kubernetes, Helm).</li>
+          <li>Led adoption of ESLint, Prettier, and TypeScript strict mode across the C2C frontend, establishing shared guidelines absorbed by 2 other squads.</li>
+          <li>Contributed to the shared design system by delivering reusable Storybook-documented components used across 3+ product squads.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Frontend Developer</span>
+            <span class="entry__org">Lasting Dynamics</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">Paris, France</div>
+            <div class="entry__period">2021 – 2022</div>
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Built custom React hooks for state management and API integration using TypeScript and MSW, reaching 85% test coverage with Jest and establishing patterns adopted across multiple app features.</li>
+          <li>Collaborated with designers and backend engineers inside a cross-functional squad to deliver 3 product features from discovery to production within 6-week cycles.</li>
+          <li>Introduced component-level unit testing standards that reduced regression bugs surfaced in QA by approximately 40% over two quarters.</li>
+          <li>Participated in code reviews focused on long-term maintainability and TypeScript correctness across a shared React SPA codebase.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Frontend Developer</span>
+            <span class="entry__org">Alwasaet</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">Remote</div>
+            <div class="entry__period">2020 – 2021</div>
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Developed complex UI components with Vue.js and TypeScript on an internal educational platform serving 5,000+ daily users across multiple regions for ARAMCO.</li>
+          <li>Identified and resolved critical rendering bottlenecks via profiling, improving perceived load time on high-traffic content pages.</li>
+          <li>Integrated 10+ REST API endpoints documented via Swagger, coordinating directly with backend developers to align contract expectations.</li>
+          <li>Applied TailwindCSS utility patterns to standardise responsive layout implementation across a 20+ page product surface.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <div class="section__title">Skills</div>
+      <div class="skills__row">
+        <span class="skills__category">Frontend</span>
+        <span class="skills__list">React, TypeScript, Next.js, Styled Components, TailwindCSS, JavaScript, React Query, Redux, SWR, Zod, Vue.js, React Native, Shadcn, Material UI, HTML5, CSS3</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Testing</span>
+        <span class="skills__list">Jest, React Testing Library, Storybook, Cypress, Playwright, MSW, Chromatic</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Code Quality &amp; Tooling</span>
+        <span class="skills__list">ESLint, Prettier, TypeScript strict mode, Nx, Lerna, Pnpm, Bundlephobia</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">CI/CD &amp; DevOps</span>
+        <span class="skills__list">GitHub Actions, Docker, Kubernetes, Helm, Jenkins, Nginx</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">AI &amp; LLM</span>
+        <span class="skills__list">Cursor, OpenAI API, Deepgram API, Python</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__category">Backend &amp; APIs</span>
+        <span class="skills__list">Node.js, Express, REST APIs, Swagger, OpenAPI, PostgreSQL, MongoDB, Redis</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <div class="section__title">Projects</div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Recrovia — AI Interview Analysis Platform</span>
+            <span class="entry__org">Co-founder &amp; CTO</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__period">2025</div>
+            
+          </div>
+        </div>
+        <ul class="entry__bullets">
+          <li>Built the full frontend with Next.js, Shadcn, and TailwindCSS, delivering a real-time interview interface from 0 to working product within 8 weeks.</li>
+          <li>Architected an AI agent in Python using OpenAI and Deepgram APIs to transcribe and analyse oral responses in real time, with an anti-jailbreak fraud detection layer.</li>
+          <li>Owned all frontend architecture decisions including state management patterns, component structure, and deployment pipeline.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <div class="section__title">Education</div>
+      <div class="entry">
+        <div class="entry__header">
+          <div class="entry__left">
+            <span class="entry__role">Engineering Degree — Computer Science</span>
+            <span class="entry__org">École Nationale Supérieure d&#x27;Informatique (ESI)</span>
+          </div>
+          <div class="entry__right">
+            <div class="entry__location">Algiers, Algeria</div>
+            <div class="entry__period">2015 – 2020</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESENTATIONS -->
+
+  </div>
+</body>
+</html>
