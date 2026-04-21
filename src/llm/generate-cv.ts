@@ -20,7 +20,7 @@ export async function generateCV(
 
   const userMessage = buildCVUserMessage(ctx)
 
-  const raw = await callLLMStream(MODELS.smart, prompt, userMessage, onChunk)
+  const raw = await callLLMStream(MODELS.smart, prompt, userMessage, onChunk, 'cv')
 
   let parsed: unknown
   try {
@@ -75,6 +75,12 @@ function buildCVUserMessage(ctx: GenerationContext): string {
     tweakInstructions: ctx.tweakInstructions,
     profile: {
       name: ctx.prefs.name,
+      email: ctx.prefs.email,
+      phone: ctx.prefs.phone,
+      location: ctx.prefs.location ?? null,
+      linkedin: ctx.prefs.linkedin ?? null,
+      github: ctx.prefs.github ?? null,
+      website: ctx.prefs.website ?? null,
       yearsTotal: ctx.profile.yearsTotal,
       skillCategories: ctx.profile.skillCategories,
       strengths: ctx.profile.strengths,

@@ -58,7 +58,7 @@ export async function generateInterviewQuestions(
     seniority: jd.seniority,
   })
 
-  const raw = await callLLM(MODELS.fast, prompt, userMessage)
+  const raw = await callLLM(MODELS.fast, prompt, userMessage, 0, undefined, 'interview')
   const result = InterviewQuestionsSchema.safeParse(raw)
 
   if (!result.success) {
@@ -95,7 +95,7 @@ export async function formatProofPoint(
   const prompt = loadPrompt('format-proof-point.v1')
 
   const userMessage = JSON.stringify({ answer, gap, id: nextId })
-  const raw = await callLLM(MODELS.fast, prompt, userMessage)
+  const raw = await callLLM(MODELS.fast, prompt, userMessage, 0, undefined, 'proof-point')
 
   const result = ProofPointOutputSchema.safeParse(raw)
   if (!result.success) {

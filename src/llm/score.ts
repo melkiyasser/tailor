@@ -41,7 +41,7 @@ export async function scoreFit(
     },
   })
 
-  const raw = await callLLM(MODELS.fast, prompt, userMessage)
+  const raw = await callLLM(MODELS.fast, prompt, userMessage, 0, undefined, 'score')
 
   const result = FitScoreSchema.safeParse(raw)
   if (!result.success) {

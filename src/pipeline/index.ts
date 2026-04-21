@@ -24,7 +24,7 @@ import {
   ensureOutputDir,
 } from '../tracker.js'
 import { writeOutputs, buildContextMd, renderCVtoHTML } from '../output.js'
-import { LIMITS, PipelineError } from '../llm/client.js'
+import { LIMITS, PipelineError, costTracker } from '../llm/client.js'
 import { appendProofPointToCV } from '../profile.js'
 import type { ProofPoint } from '../schemas/index.js'
 
@@ -46,6 +46,7 @@ export interface RunOptions {
 export async function run(options: RunOptions): Promise<void> {
   const { jdFile, dryRun = false, tweak = false, skipInterview = false } = options
 
+  costTracker.reset()
   console.log(chalk.bold('\n🚀 career-ops-fr\n'))
 
   // ── Step 1: Load profile ──────────────────────────────────────────────────
@@ -239,7 +240,21 @@ export async function run(options: RunOptions): Promise<void> {
 
   // ── Step 10: Generate CV ──────────────────────────────────────────────────
   console.log(chalk.cyan('\n📝 Generating CV...\n'))
-  const cvContent = await generateCV(ctx, chunk => process.stdout.write(chalk.gray(chunk)))
+  const cvContentRaw = await generateCV(ctx, chunk => process.stdout.write(chalk.gray(chunk)))
+  // Override contact fields with authoritative values from prefs — never let LLM hallucinate these
+  const cvContent = {
+    ...cvContentRaw,
+    contact: {
+      ...cvContentRaw.contact,
+      name: prefs.name,
+      email: prefs.email,
+      phone: prefs.phone,
+      location: prefs.location ?? cvContentRaw.contact.location,
+      linkedin: prefs.linkedin ?? cvContentRaw.contact.linkedin,
+      github: prefs.github ?? cvContentRaw.contact.github,
+      website: prefs.website ?? cvContentRaw.contact.website,
+    },
+  }
   console.log('\n')
 
   // ── Step 11: Generate cover letter ───────────────────────────────────────
@@ -360,6 +375,14 @@ export async function run(options: RunOptions): Promise<void> {
   console.log(chalk.white(`  cover.html  → outputs/${id}/cover.html`))
   console.log(chalk.gray(`\n  When ready to send: npm run pdf ${id}`))
   console.log(chalk.gray(`  To update status:   npm run update ${id} --status applied\n`))
+
+  // ── Cost summary ──────────────────────────────────────────────────────────
+  const { totalCostUsd, rows } = costTracker.summary()
+  console.log(chalk.bold('  Cost breakdown:'))
+  for (const row of rows) {
+    console.log(chalk.gray(`    ${row.step.padEnd(12)} ${String(row.tokens).padStart(6)} tok   $${row.costUsd.toFixed(4)}`))
+  }
+  console.log(chalk.bold(`    ${'total'.padEnd(12)}              $${totalCostUsd.toFixed(4)}\n`))
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

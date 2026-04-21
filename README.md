@@ -282,17 +282,21 @@ Your search preferences: target roles, salary range, remote policy, locations.
 
 ## Token budget
 
-| Step | Model | ~Cost |
-|---|---|---|
-| JD extraction | Haiku | $0.0001 |
-| Fit scoring | Haiku | $0.0002 |
-| Gap detection | Haiku | $0.0001 |
-| CV generation | Sonnet | $0.003 |
-| Cover letter | Sonnet | $0.002 |
-| ATS check | Haiku | $0.0002 |
-| **Total** | | **~$0.007** |
+Measured on a real run (2026-04-21, Doctolib senior frontend):
 
-100 applications ≈ $0.70 on API pricing.
+| Step | Model | ~Cost |
+| --- | --- | --- |
+| JD extraction | Haiku | $0.0020 |
+| Fit scoring | Haiku | $0.0030 |
+| Interview questions | Haiku | $0.0007 |
+| CV generation | Sonnet | $0.0412 |
+| Cover letter | Sonnet | $0.0181 |
+| ATS check | Haiku | $0.0036 |
+| **Total** | | **~$0.069** |
+
+100 applications ≈ $6.90 on API pricing.
+
+Cost is dominated by Sonnet (CV + cover = ~87% of spend). The pipeline prints a live breakdown after every run.
 
 ---
 

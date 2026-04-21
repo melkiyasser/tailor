@@ -245,6 +245,48 @@
       "humanNotes": "",
       "createdAt": "2026-04-20T19:12:22.798Z",
       "updatedAt": "2026-04-20T19:12:22.798Z"
+    },
+    {
+      "id": "20260421-doctolib-frontend",
+      "company": "Doctolib",
+      "role": "Senior Frontend Engineer",
+      "archetype": "frontend",
+      "stack": [
+        "React 18",
+        "TypeScript",
+        "Next.js",
+        "GraphQL",
+        "Apollo Client",
+        "Jest",
+        "React Testing Library",
+        "Playwright",
+        "Figma",
+        "Storybook",
+        "GitHub Actions",
+        "Docker"
+      ],
+      "companyContext": "scaleup",
+      "language": "fr",
+      "hash": "ec0ee638468d56f1bb4602d3f1a1c88decb44f90d5d5e1e5dfc0bc7b4ffdc490",
+      "score": 4.2,
+      "grade": "B",
+      "recommendation": "apply",
+      "atsScore": 92,
+      "status": "pending",
+      "appliedAt": null,
+      "dir": "outputs/20260421-doctolib-frontend",
+      "promptVersions": {
+        "extract": "v1",
+        "score": "v1",
+        "cv": "v2",
+        "cover": "v3",
+        "ats": "v1"
+      },
+      "tweaked": false,
+      "tweakNotes": "",
+      "humanNotes": "",
+      "createdAt": "2026-04-21T18:35:02.093Z",
+      "updatedAt": "2026-04-21T18:35:02.093Z"
     }
   ]
 }

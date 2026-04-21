@@ -76,7 +76,7 @@ Haiku  → extract, score, gap detection, interview questions, ATS check, proof 
 Sonnet → CV generation, cover letter generation
 ```
 
-Cost target: ~$0.006–0.008 per full pipeline run.
+Cost target: ~$0.069 per full pipeline run (measured 2026-04-21). Sonnet CV+cover = ~87% of spend.
 
 ---
 

@@ -14,7 +14,7 @@ export async function extractJD(rawText: string): Promise<ExtractedJD> {
     .digest('hex')
 
   const prompt = loadPrompt('extract-jd.v1')
-  const raw = await callLLM(MODELS.fast, prompt, rawText)
+  const raw = await callLLM(MODELS.fast, prompt, rawText, 0, undefined, 'extract')
 
   const result = ExtractedJDSchema.safeParse(raw)
   if (!result.success) {

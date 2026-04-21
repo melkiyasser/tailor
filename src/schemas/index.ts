@@ -6,6 +6,12 @@ import { z } from 'zod'
 
 export const UserPrefsSchema = z.object({
   name: z.string(),
+  email: z.string(),
+  phone: z.string(),
+  location: z.string().optional(),
+  linkedin: z.string().optional(),
+  github: z.string().optional(),
+  website: z.string().optional(),
   targetRoles: z.array(z.string()),
   salaryMin: z.number(),                         // gross annual, euros
   salaryMax: z.number(),

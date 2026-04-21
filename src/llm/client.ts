@@ -27,6 +27,42 @@ export const LIMITS = {
 } as const
 
 // ─────────────────────────────────────────────────────────────────────────────
+// COST TRACKER
+// Accumulates token usage across one pipeline run. Reset at pipeline start,
+// read at pipeline end. Prices as of 2026-04.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const TOKEN_PRICES: Record<string, { input: number; output: number }> = {
+  'claude-haiku-4-5':          { input: 0.80,  output: 4.00  },
+  'claude-haiku-4-5-20251001': { input: 0.80,  output: 4.00  },
+  'claude-sonnet-4-6':         { input: 3.00,  output: 15.00 },
+}
+
+type UsageEntry = { step: string; model: string; inputTokens: number; outputTokens: number }
+
+export const costTracker = {
+  entries: [] as UsageEntry[],
+
+  reset() {
+    this.entries = []
+  },
+
+  add(step: string, model: string, inputTokens: number, outputTokens: number) {
+    this.entries.push({ step, model, inputTokens, outputTokens })
+  },
+
+  summary(): { totalCostUsd: number; rows: Array<{ step: string; tokens: number; costUsd: number }> } {
+    const rows = this.entries.map(e => {
+      const p = TOKEN_PRICES[e.model] ?? { input: 3.00, output: 15.00 }
+      const costUsd = (e.inputTokens * p.input + e.outputTokens * p.output) / 1_000_000
+      return { step: e.step, tokens: e.inputTokens + e.outputTokens, costUsd }
+    })
+    const totalCostUsd = rows.reduce((sum, r) => sum + r.costUsd, 0)
+    return { totalCostUsd, rows }
+  },
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // CLIENT
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -88,7 +124,8 @@ export async function callLLM(
   systemPrompt: string,
   userMessage: string,
   retryCount = 0,
-  maxTokens: number = LIMITS.maxTokens
+  maxTokens: number = LIMITS.maxTokens,
+  step = 'unknown'
 ): Promise<unknown> {
   const response = await anthropic.messages.create({
     model,
@@ -96,6 +133,8 @@ export async function callLLM(
     system: systemPrompt,
     messages: [{ role: 'user', content: userMessage }],
   })
+
+  costTracker.add(step, model, response.usage.input_tokens, response.usage.output_tokens)
 
   const raw = response.content
     .filter(b => b.type === 'text')
@@ -106,10 +145,8 @@ export async function callLLM(
     return parseJSON(raw)
   } catch {
     if (retryCount < LIMITS.retries) {
-      // LLM-NOTE: On JSON parse failure, we retry once with an explicit reminder
-      // to return only JSON. If it fails again, we throw — no silent corruption.
       const stricterMessage = `${userMessage}\n\nIMPORTANT: Your response must be valid JSON only. No markdown, no code fences, no explanation.`
-      return callLLM(model, systemPrompt, stricterMessage, retryCount + 1, maxTokens)
+      return callLLM(model, systemPrompt, stricterMessage, retryCount + 1, maxTokens, step)
     }
     throw new LLMError(`JSON parse failed after ${LIMITS.retries + 1} attempts.\nRaw response:\n${raw}`)
   }
@@ -126,7 +163,8 @@ export async function callLLMStream(
   model: string,
   systemPrompt: string,
   userMessage: string,
-  onChunk?: (text: string) => void
+  onChunk?: (text: string) => void,
+  step = 'unknown'
 ): Promise<string> {
   const stream = anthropic.messages.stream({
     model,
@@ -147,6 +185,9 @@ export async function callLLMStream(
       if (onChunk) onChunk(chunk)
     }
   }
+
+  const finalMsg = await stream.finalMessage()
+  costTracker.add(step, model, finalMsg.usage.input_tokens, finalMsg.usage.output_tokens)
 
   return fullText
 }

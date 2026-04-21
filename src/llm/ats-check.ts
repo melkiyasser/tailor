@@ -32,7 +32,7 @@ export async function checkATS(
     },
   })
 
-  const raw = await callLLM(MODELS.fast, prompt, userMessage)
+  const raw = await callLLM(MODELS.fast, prompt, userMessage, 0, undefined, 'ats')
 
   const result = ATSResultSchema.safeParse(raw)
   if (!result.success) {

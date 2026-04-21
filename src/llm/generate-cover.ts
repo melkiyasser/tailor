@@ -16,7 +16,7 @@ export async function generateCover(
   ])
 
   const userMessage = buildCoverUserMessage(ctx)
-  const raw = await callLLMStream(MODELS.smart, prompt, userMessage, onChunk)
+  const raw = await callLLMStream(MODELS.smart, prompt, userMessage, onChunk, 'cover')
 
   // Cover letter output is HTML — basic sanity check
   if (!raw.includes('<') || raw.length < 100) {
