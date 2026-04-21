@@ -35,31 +35,103 @@ You review. You decide. You apply.
 
 ## Requirements
 
-- Node.js 20+
-- An Anthropic API key (or Claude Pro plan)
-- Puppeteer dependencies (for PDF generation only)
+| Tool | Version | Purpose |
+| --- | --- | --- |
+| Node.js | 20+ | Runtime |
+| npm | 9+ | Package manager |
+| Anthropic API key | — | LLM calls (Haiku + Sonnet) |
+| Google Chrome | any | PDF via Puppeteer (`npm run pdf`) |
+| TeX Live or MiKTeX | 2023+ | PDF via LaTeX (`npm run latex`) |
 
 ---
 
 ## Setup
 
+### 1. Install Node dependencies
+
 ```bash
-# 1. Clone and install
 git clone https://github.com/yacine/career-ops-fr
 cd career-ops-fr
 npm install
+```
 
-# 2. Add your API key
+### 2. Add your API key
+
+```bash
 cp .env.example .env
-# Edit .env and add your ANTHROPIC_API_KEY
+# Edit .env — add your ANTHROPIC_API_KEY
+```
 
-# 3. Fill in your profile
-# Edit profile/cv.md with your real experience
-# Edit profile/prefs.json with your preferences
+### 3. Fill in your profile
 
-# 4. Build your profile cache
+```bash
+# Copy the annotated template and fill in your real experience
+cp profile/cv.example.md profile/cv.md
+
+# Edit profile/prefs.json with your salary, remote, and role preferences
+```
+
+See [`profile/cv.example.md`](profile/cv.example.md) for a full field guide — what each section means, how proof points work, and how the LLM uses the data.
+
+### 4. Build your profile cache
+
+```bash
 npm run build-profile
 ```
+
+Run once at setup. Run again after significant CV updates.
+
+---
+
+## PDF generation — two paths
+
+### Path A: HTML → PDF via Puppeteer (default)
+
+Uses Chrome headless. No extra install needed beyond `npm install`.
+
+```bash
+npm run pdf -- 20260419-doctolib-frontend        # both CV + cover
+npm run pdf -- 20260419-doctolib-frontend --cv    # CV only
+npm run pdf -- 20260419-doctolib-frontend --cover # cover only
+```
+
+Requires Google Chrome at `/Applications/Google Chrome.app/` (macOS default).
+
+### Path B: LaTeX → PDF via pdflatex
+
+Produces a cleaner, print-optimized PDF with the LinkedIn blue colour system.
+
+#### Install TeX Live (macOS)
+
+```bash
+# Option 1 — lightweight (~300 MB, recommended):
+brew install basictex
+sudo tlmgr update --self
+sudo tlmgr install titlesec enumitem
+
+# Option 2 — full TeX Live (~4 GB):
+brew install --cask mactex-no-gui
+```
+
+After install, reload your shell:
+
+```bash
+eval "$(/usr/libexec/path_helper)"
+```
+
+#### Generate and compile
+
+```bash
+# Step 1 — generate cv.tex from cv.json
+npm run latex -- 20260419-doctolib-frontend
+
+# Step 2 — compile to PDF (run twice for correct bookmarks)
+cd outputs/20260419-doctolib-frontend
+pdflatex cv.tex && pdflatex cv.tex
+```
+
+> `cv.json` is written automatically by `npm run run-pipeline`. If it's missing,
+> re-run the pipeline for that application.
 
 ---
 
@@ -98,9 +170,21 @@ npm run run-pipeline -- --jd offers/company-role.txt --dry-run
 
 ---
 
+### `npm run latex`
+
+Generates `cv.tex` (and `cover.tex` if available) from the saved `cv.json`. Requires TeX Live — see PDF generation section below.
+
+```bash
+npm run latex -- 20260419-doctolib-frontend
+npm run latex -- 20260419-doctolib-frontend --en   # force English
+npm run latex -- 20260419-doctolib-frontend --fr   # force French
+```
+
+---
+
 ### `npm run pdf`
 
-Renders HTML output to PDF. Run when you're ready to send.
+Renders HTML output to PDF via Chrome headless. Run when you're ready to send.
 
 ```bash
 npm run pdf -- 20260419-doctolib-frontend        # both CV and cover
@@ -147,6 +231,18 @@ npm run search -- --status applied --grade A
 
 ---
 
+### `npm run clean`
+
+Removes LaTeX compile artifacts, stale lock files, and skills cache. Optionally resets everything for a fresh start.
+
+```bash
+npm run clean                   # interactive mode selector
+npm run clean -- --artifacts    # safe: remove .aux/.log/.out, lock files, skills cache
+npm run clean -- --full         # destructive: also clears outputs/ and resets tracker.json
+```
+
+---
+
 ## Outputs
 
 Each application creates a folder `outputs/[id]/`:
@@ -154,10 +250,13 @@ Each application creates a folder `outputs/[id]/`:
 ```
 outputs/20260419-doctolib-frontend/
 ├── context.md    # full application context — what was generated and why
+├── cv.json       # raw CVContent JSON — source for LaTeX rendering
 ├── cv.html       # tailored CV — review in browser, edit if needed
 ├── cover.html    # cover letter
-├── cv.pdf        # generated on demand with: npm run pdf
-└── cover.pdf
+├── cv.tex        # generated on demand with: npm run latex
+├── cover.tex
+├── cv.pdf        # generated on demand with: npm run pdf  (HTML path)
+└── cover.pdf     #                       or: pdflatex cv.tex  (LaTeX path)
 ```
 
 ---
@@ -199,7 +298,7 @@ Your search preferences: target roles, salary range, remote policy, locations.
 
 ## Stack
 
-TypeScript · Anthropic SDK · Zod · Handlebars · Puppeteer · Inquirer · Chalk · Ora
+TypeScript · Anthropic SDK · Zod · Handlebars · Puppeteer · Inquirer · Chalk · Ora · pdflatex
 
 ---
 

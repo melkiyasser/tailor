@@ -1,0 +1,228 @@
+%% career-ops LaTeX CV template (ATS-optimized article style)
+%% Input: CVContent JSON rendered via Handlebars (renderCVtoLaTeX in src/output.ts)
+%% Compiler: pdflatex
+
+\documentclass[10pt, letterpaper]{article}
+
+%----------------------------------------------------------------------------------------
+% PACKAGES
+% hyperref loads LAST — it monkey-patches \label, \ref, and many other commands.
+%----------------------------------------------------------------------------------------
+\usepackage[
+  top=0.55in,
+  bottom=0.55in,
+  left=0.65in,
+  right=0.65in
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}               % Must load BEFORE hyperref
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}             % LAST: clickable links, PDF metadata
+
+%----------------------------------------------------------------------------------------
+% COLOUR SYSTEM — LinkedIn monochromatic blue
+%
+%  nameColor    #004182   9.2:1  Deep navy     — name, single darkest anchor
+%  accentBlue   #0A66C2   4.8:1  LinkedIn blue — sections, subtitle, bullet dots
+%  companyColor #0A66C2   4.8:1  Same blue     — role/company split by weight not hue
+%  ruleLine     #C2D8EE   —      10% tint      — decorative rule, never carries text
+%  linkblue     #0A66C2   —      LinkedIn blue — on-brand clickable links
+%  metaColor    #56687A   5.5:1  Blue-grey     — dates, locations, secondary info
+%  bodyText     #1B2733  14.0:1  Near-black+blue — body copy, maximum readability
+%----------------------------------------------------------------------------------------
+\definecolor{nameColor}{HTML}{004182}
+\definecolor{accentBlue}{HTML}{0A66C2}
+\definecolor{companyColor}{HTML}{0A66C2}
+\definecolor{ruleLine}{HTML}{C2D8EE}
+\definecolor{linkblue}{HTML}{0A66C2}
+\definecolor{metaColor}{HTML}{56687A}
+\definecolor{bodyText}{HTML}{1B2733}
+
+%----------------------------------------------------------------------------------------
+% HYPERLINKS
+% colorlinks=true + urlcolor is the correct pattern for coloured links.
+% hidelinks overrides colorlinks silently — never mix both.
+%----------------------------------------------------------------------------------------
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = linkblue,
+  linkcolor  = linkblue
+}
+
+%----------------------------------------------------------------------------------------
+% TYPOGRAPHY & SPACING
+% \color in preamble is unreliable — use \AtBeginDocument instead.
+%----------------------------------------------------------------------------------------
+\AtBeginDocument{\color{bodyText}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+% SECTION STYLE
+% \MakeUppercase in before-code (5th arg) — not in format field (2nd arg).
+% In format field, \uppercase is a TeX primitive that uppercases the after-code
+% bracket too, turning color names like `ruleLine` into `RULELINE` (undefined).
+%----------------------------------------------------------------------------------------
+\titleformat{\section}
+  {\large\bfseries\color{accentBlue}}{}
+  {0em}{\MakeUppercase}[{\color{ruleLine}\hrule height 0.8pt}\vspace{4pt}]
+\titlespacing{\section}{0pt}{10pt}{4pt}
+
+%----------------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\jobheader}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1} \textcolor{metaColor}{·} {\bfseries\color{companyColor} #2}, \textit{#3} &
+    \textcolor{metaColor}{\small #4}
+  \end{tabularx}%
+  \vspace{1pt}%
+}
+
+\newcommand{\entryheader}[3]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1}, \textit{#2} & \textcolor{metaColor}{\small #3}
+  \end{tabularx}%
+  \vspace{1pt}%
+}
+
+\newcommand{\skillrow}[2]{%
+  \noindent{\bfseries #1:} #2\par\vspace{2pt}%
+}
+
+\newenvironment{bullets}{%
+  \begin{itemize}[
+    leftmargin=1.2em,
+    label={\small\textcolor{accentBlue}{\textbullet}},
+    itemsep=1.5pt,
+    topsep=2pt,
+    parsep=0pt
+  ]%
+}{%
+  \end{itemize}%
+}
+
+%========================================================================================
+% DOCUMENT
+%========================================================================================
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+% HEADER
+% NOTE: spaces inside {  } are required for Handlebars tokenisation —
+% `` would consume the LaTeX argument braces as part of the triple-brace
+% delimiter. LaTeX ignores leading/trailing spaces in argument braces at render time.
+%----------------------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries\color{nameColor} Yassine KHAROUBI }\\[4pt]
+  {\large\color{accentBlue} Frontend Engineer }\\[6pt]
+  \textcolor{metaColor}{ Paris, France }%
+  %
+  \quad\textcolor{metaColor}{|}\quad \href{mailto:y.abdelkaderkharoubi@gmail.com}{y.abdelkaderkharoubi@gmail.com}%
+  %
+  %
+  \quad\textcolor{metaColor}{|}\quad +33748202428%
+  %
+  %
+  \quad\textcolor{metaColor}{|}\quad \href{https://www.linkedin.com/in/yacinekharo/}{linkedin.com/in/yacinekharo/}%
+  %
+  %
+  \quad\textcolor{metaColor}{|}\quad \href{https://github.com/Neoxs}{github.com/Neoxs}%
+  %
+  \end{center}
+
+\vspace{6pt}
+
+%----------------------------------------------------------------------------------------
+% SUMMARY
+%----------------------------------------------------------------------------------------
+\section{ Summary }
+
+Frontend Engineer with 4 years of experience building production React and TypeScript applications across scaleups and product teams. Advanced React practitioner with deep hooks and state management expertise — delivering features at scale within cross-functional agile squads. Reduced CI runtime from 10 minutes to under 3 minutes via a Jest-first test pyramid strategy, and maintains 75+ component design systems used across multiple micro-frontends. Comfortable owning large, complex codebases and contributing to frontend architecture decisions from day one.
+
+\vspace{2pt}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE
+% \vspace{6pt} before each entry except the first — @first is a Handlebars built-in.
+% \parskip=0pt means a blank line adds no space, so explicit \vspace is required.
+%----------------------------------------------------------------------------------------
+\section{ Experience }
+
+%
+\jobheader{ Frontend Engineer (CDI) }{ Rakuten France }{ Paris, France }{ Jan. 2025 – Present }
+\begin{bullets}
+  \item Reduced CI runtime from 10 min to 2–3 min via a Jest and Storybook interaction test pyramid strategy, replacing slow Cypress component tests across the C2C squad
+  \item Migrated CI/CD pipeline from Jenkins to GitHub Actions for the c2c-fo micro-frontend, introducing parallel PR/release workflows and automated versioned rollbacks across 4+ environments
+  \item Maintained @rakutenfrance/mui (75+ components, Styled Components-compatible MUI) in a Lerna monorepo of \textasciitilde{}50 packages, establishing cross-team configuration standards for all micro-frontends
+  \item Architected real-time LLM translation (OpenAI + Tolgee) for an international marketplace launch with a Redis cache layer delivering 10x performance gains, estimated at €3M revenue impact
+\end{bullets}
+\vspace{6pt}
+%
+\jobheader{ Frontend Developer (Full-time, Remote) }{ Alwasaet }{ Riyadh, Saudi Arabia (Remote) }{ Sep. 2023 – Sep. 2024 }
+\begin{bullets}
+  \item Built complex UI components and a shared component library for ARAMCO's internal learning platform (5,000+ daily users, multi-region), increasing team delivery velocity by 40\%
+  \item Identified and resolved critical rendering bottlenecks via profiling on a high-traffic international platform serving multiple regions simultaneously
+  \item Established frontend code quality standards — ESLint, Prettier, and Husky pre-commit hooks — adopted across the engineering team
+\end{bullets}
+\vspace{6pt}
+%
+\jobheader{ Frontend Developer (Freelance, Remote) }{ Lasting Dynamics }{ Spain (Remote) }{ Mar. 2022 – Jul. 2023 }
+\begin{bullets}
+  \item Developed custom React hooks for state management and API integration, establishing scalable architecture patterns adopted across multiple app features with 85\% test coverage
+  \item Wrote unit and component tests with Jest and React Testing Library using a TDD approach across several features
+  \item Documented reusable UI components in Storybook (Button, Card, InputField, BottomSheet) to accelerate cross-feature reuse
+  \item Participated in agile ceremonies — sprint planning, refinement, retrospectives — and collaborated with PM and designer to challenge technical feasibility during discovery
+\end{bullets}
+
+%----------------------------------------------------------------------------------------
+% PROJECTS (optional)
+%----------------------------------------------------------------------------------------
+\section{ Projects }
+
+%
+\entryheader{ Recrovia — AI Interview Analysis Platform }{ Co-founder \& CTO }{ 2025 }
+\begin{bullets}
+  \item Built the full frontend in Next.js, Tailwind CSS, and Shadcn, and an AI agent (Python + OpenAI + Deepgram) transcribing and analysing oral interview responses in real time
+  \item Designed and implemented an anti-jailbreak fraud detection layer to ensure response integrity on the AI-assisted assessment flow
+\end{bullets}
+
+%----------------------------------------------------------------------------------------
+% SKILLS
+%----------------------------------------------------------------------------------------
+\section{ Skills }
+
+\skillrow{ Frontend }{ React, TypeScript, Next.js, Tailwind CSS, Styled Components, JavaScript, React Query, Redux, SWR, Zod, Material UI, Shadcn, HTML5, CSS3, ESLint, Prettier }
+\skillrow{ Testing }{ Jest, React Testing Library, Storybook, Cypress, Playwright, MSW, Artillery, K6 }
+\skillrow{ CI/CD \& Tooling }{ GitHub Actions, Jenkins, Docker, Kubernetes, Helm, Lerna, Nx, Pnpm, GitOps, Git }
+\skillrow{ Mobile }{ React Native (iOS + Android) }
+\skillrow{ Backend \& Other }{ Node.js, Express, PostgreSQL, MongoDB, Redis, REST APIs, Vue.js, Python }
+
+%----------------------------------------------------------------------------------------
+% EDUCATION (optional)
+%----------------------------------------------------------------------------------------
+\section{ Education }
+
+%
+\entryheader{ Master's Degree in Software Engineering }{ Université de Montpellier — LIRMM, Montpellier, France }{ 2021 – 2023 }
+
+%----------------------------------------------------------------------------------------
+% CERTIFICATIONS (optional)
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+% TALKS / PRESENTATIONS (optional)
+%----------------------------------------------------------------------------------------
+
+\end{document}

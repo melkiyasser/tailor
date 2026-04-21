@@ -1,0 +1,132 @@
+%% career-ops LaTeX cover letter template
+%% Input: cover letter data rendered via Handlebars (renderCoverToLaTeX in src/output.ts)
+%% Compiler: pdflatex
+
+\documentclass[10pt, letterpaper]{article}
+
+%----------------------------------------------------------------------------------------
+% PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage[
+  top=0.75in,
+  bottom=0.75in,
+  left=0.85in,
+  right=0.85in
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{parskip}
+
+%----------------------------------------------------------------------------------------
+% COLOUR SYSTEM — identical to cv.tex
+%----------------------------------------------------------------------------------------
+\definecolor{nameColor}{HTML}{004182}
+\definecolor{accentBlue}{HTML}{0A66C2}
+\definecolor{ruleLine}{HTML}{C2D8EE}
+\definecolor{linkblue}{HTML}{0A66C2}
+\definecolor{metaColor}{HTML}{56687A}
+\definecolor{bodyText}{HTML}{1B2733}
+
+%----------------------------------------------------------------------------------------
+% HYPERLINKS
+%----------------------------------------------------------------------------------------
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = linkblue,
+  linkcolor  = linkblue
+}
+
+%----------------------------------------------------------------------------------------
+% GLOBAL
+%----------------------------------------------------------------------------------------
+\AtBeginDocument{\color{bodyText}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\colorrule}{%
+  {\color{ruleLine}\hrule height 0.8pt}\vspace{4pt}%
+}
+
+\newcommand{\clheader}{%
+  \begin{center}
+    {\LARGE\bfseries\color{nameColor} {{latexEscape contact.name}} }\\[4pt]
+    {\large\color{accentBlue} {{latexEscape contact.title}} }\\[6pt]
+    {\small\color{metaColor}
+      {{latexEscape contact.location}}%
+      {{#if contact.email}}%
+      \quad|\quad {{latexMailto contact.email}}%
+      {{/if}}%
+      {{#if contact.linkedin}}%
+      \quad|\quad {{latexHref contact.linkedin}}%
+      {{/if}}%
+      {{#if contact.github}}%
+      \quad|\quad {{latexHref contact.github}}%
+      {{/if}}%
+    }
+  \end{center}
+  \vspace{4pt}%
+  \colorrule
+}
+
+%========================================================================================
+% DOCUMENT
+%========================================================================================
+\begin{document}
+
+%──── HEADER ────────────────────────────────────────────────────────────────────────────
+\clheader
+
+\vspace{14pt}
+
+%──── DATE & RECIPIENT ──────────────────────────────────────────────────────────────────
+\textcolor{metaColor}{ {{latexEscape date}} }
+
+\vspace{8pt}
+
+\textbf{ {{coverLabel "hiringManager" language}} }\\
+\textbf{\textcolor{accentBlue}{ {{latexEscape company}} }}
+
+\vspace{14pt}
+
+%──── SUBJECT LINE ──────────────────────────────────────────────────────────────────────
+{\bfseries\color{nameColor} {{coverLabel "re" language}} {{latexEscape role}} }
+
+\vspace{2pt}
+\colorrule
+
+%──── SALUTATION ────────────────────────────────────────────────────────────────────────
+{{coverLabel "dear" language}}
+
+%──── BODY ────────────────────────────────────────────────────────────────────────────
+\setstretch{1.15}
+
+{{#each paragraphs}}
+{{this}}
+
+{{/each}}
+
+%──── SIGN-OFF ────────────────────────────────────────────────────────────────────────
+\vspace{18pt}
+
+{{coverLabel "signoff" language}}
+
+\vspace{24pt}
+
+{\bfseries\color{nameColor} {{latexEscape contact.name}} }\\
+\textcolor{metaColor}{\small {{latexEscape contact.title}} · {{latexEscape contact.location}} }\\
+{{#if contact.email}}%
+{{latexMailto contact.email}}%
+{{/if}}
+
+\end{document}

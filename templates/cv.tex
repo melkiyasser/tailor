@@ -1,0 +1,257 @@
+%% career-ops LaTeX CV template (ATS-optimized article style)
+%% Input: CVContent JSON rendered via Handlebars (renderCVtoLaTeX in src/output.ts)
+%% Compiler: pdflatex
+
+\documentclass[10pt, letterpaper]{article}
+
+%----------------------------------------------------------------------------------------
+% PACKAGES
+% hyperref loads LAST — it monkey-patches \label, \ref, and many other commands.
+%----------------------------------------------------------------------------------------
+\usepackage[
+  top=0.55in,
+  bottom=0.55in,
+  left=0.65in,
+  right=0.65in
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}               % Must load BEFORE hyperref
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}             % LAST: clickable links, PDF metadata
+
+%----------------------------------------------------------------------------------------
+% COLOUR SYSTEM — LinkedIn monochromatic blue
+%
+%  nameColor    #004182   9.2:1  Deep navy     — name, single darkest anchor
+%  accentBlue   #0A66C2   4.8:1  LinkedIn blue — sections, subtitle, bullet dots
+%  companyColor #0A66C2   4.8:1  Same blue     — role/company split by weight not hue
+%  ruleLine     #C2D8EE   —      10% tint      — decorative rule, never carries text
+%  linkblue     #0A66C2   —      LinkedIn blue — on-brand clickable links
+%  metaColor    #56687A   5.5:1  Blue-grey     — dates, locations, secondary info
+%  bodyText     #1B2733  14.0:1  Near-black+blue — body copy, maximum readability
+%----------------------------------------------------------------------------------------
+\definecolor{nameColor}{HTML}{004182}
+\definecolor{accentBlue}{HTML}{0A66C2}
+\definecolor{companyColor}{HTML}{0A66C2}
+\definecolor{ruleLine}{HTML}{C2D8EE}
+\definecolor{linkblue}{HTML}{0A66C2}
+\definecolor{metaColor}{HTML}{56687A}
+\definecolor{bodyText}{HTML}{1B2733}
+
+%----------------------------------------------------------------------------------------
+% HYPERLINKS
+% colorlinks=true + urlcolor is the correct pattern for coloured links.
+% hidelinks overrides colorlinks silently — never mix both.
+%----------------------------------------------------------------------------------------
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = linkblue,
+  linkcolor  = linkblue
+}
+
+%----------------------------------------------------------------------------------------
+% TYPOGRAPHY & SPACING
+% \color in preamble is unreliable — use \AtBeginDocument instead.
+%----------------------------------------------------------------------------------------
+\AtBeginDocument{\color{bodyText}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+% SECTION STYLE
+% \MakeUppercase in before-code (5th arg) — not in format field (2nd arg).
+% In format field, \uppercase is a TeX primitive that uppercases the after-code
+% bracket too, turning color names like `ruleLine` into `RULELINE` (undefined).
+%----------------------------------------------------------------------------------------
+\titleformat{\section}
+  {\large\bfseries\color{accentBlue}}{}
+  {0em}{\MakeUppercase}[{\color{ruleLine}\hrule height 0.8pt}\vspace{4pt}]
+\titlespacing{\section}{0pt}{10pt}{4pt}
+
+%----------------------------------------------------------------------------------------
+% CUSTOM COMMANDS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\jobheader}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1} \textcolor{metaColor}{·} {\bfseries\color{companyColor} #2}, \textit{#3} &
+    \textcolor{metaColor}{\small #4}
+  \end{tabularx}%
+  \vspace{1pt}%
+}
+
+\newcommand{\entryheader}[3]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1}, \textit{#2} & \textcolor{metaColor}{\small #3}
+  \end{tabularx}%
+  \vspace{1pt}%
+}
+
+\newcommand{\skillrow}[2]{%
+  \noindent{\bfseries #1:} #2\par\vspace{2pt}%
+}
+
+\newenvironment{bullets}{%
+  \begin{itemize}[
+    leftmargin=1.2em,
+    label={\small\textcolor{accentBlue}{\textbullet}},
+    itemsep=1.5pt,
+    topsep=2pt,
+    parsep=0pt
+  ]%
+}{%
+  \end{itemize}%
+}
+
+%========================================================================================
+% DOCUMENT
+%========================================================================================
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+% HEADER
+% NOTE: spaces inside { {{helper}} } are required for Handlebars tokenisation —
+% `{{{helper}}}` would consume the LaTeX argument braces as part of the triple-brace
+% delimiter. LaTeX ignores leading/trailing spaces in argument braces at render time.
+%----------------------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries\color{nameColor} {{latexEscape contact.name}} }\\[4pt]
+  {\large\color{accentBlue} {{latexEscape contact.title}} }\\[6pt]
+  \textcolor{metaColor}{ {{latexEscape contact.location}} }%
+  {{#if contact.email}}%
+  \quad\textcolor{metaColor}{|}\quad {{latexMailto contact.email}}%
+  {{/if}}%
+  {{#if contact.phone}}%
+  \quad\textcolor{metaColor}{|}\quad {{latexEscape contact.phone}}%
+  {{/if}}%
+  {{#if contact.linkedin}}%
+  \quad\textcolor{metaColor}{|}\quad {{latexHref contact.linkedin}}%
+  {{/if}}%
+  {{#if contact.github}}%
+  \quad\textcolor{metaColor}{|}\quad {{latexHref contact.github}}%
+  {{/if}}%
+  {{#if contact.website}}%
+  \quad\textcolor{metaColor}{|}\quad {{latexHref contact.website}}%
+  {{/if}}
+\end{center}
+
+\vspace{6pt}
+
+%----------------------------------------------------------------------------------------
+% SUMMARY
+%----------------------------------------------------------------------------------------
+\section{ {{sectionLabel "summary" language}} }
+
+{{latexEscape summary}}
+
+\vspace{2pt}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE
+% \vspace{6pt} before each entry except the first — @first is a Handlebars built-in.
+% \parskip=0pt means a blank line adds no space, so explicit \vspace is required.
+%----------------------------------------------------------------------------------------
+\section{ {{sectionLabel "experience" language}} }
+
+{{#each experience}}
+{{#unless @first}}\vspace{6pt}
+{{/unless}}%
+\jobheader{ {{latexEscape role}} }{ {{latexEscape company}} }{ {{latexEscape location}} }{ {{latexEscape period}} }
+\begin{bullets}
+{{#each bullets}}
+  \item {{latexEscape this}}
+{{/each}}
+\end{bullets}
+{{/each}}
+
+%----------------------------------------------------------------------------------------
+% PROJECTS (optional)
+%----------------------------------------------------------------------------------------
+{{#if projects}}
+\section{ {{sectionLabel "projects" language}} }
+
+{{#each projects}}
+{{#unless @first}}\vspace{6pt}
+{{/unless}}%
+\entryheader{ {{latexEscape name}} }{ {{latexEscape role}} }{ {{latexEscape period}} }
+\begin{bullets}
+{{#each bullets}}
+  \item {{latexEscape this}}
+{{/each}}
+\end{bullets}
+{{/each}}
+{{/if}}
+
+%----------------------------------------------------------------------------------------
+% SKILLS
+%----------------------------------------------------------------------------------------
+\section{ {{sectionLabel "skills" language}} }
+
+{{#each skills}}
+\skillrow{ {{latexEscape category}} }{ {{latexEscape skills}} }
+{{/each}}
+
+%----------------------------------------------------------------------------------------
+% EDUCATION (optional)
+%----------------------------------------------------------------------------------------
+{{#if education}}
+\section{ {{sectionLabel "education" language}} }
+
+{{#each education}}
+{{#unless @first}}\vspace{6pt}
+{{/unless}}%
+\entryheader{ {{latexEscape degree}} }{ {{latexEscape institution}}{{#if location}}, {{latexEscape location}}{{/if}} }{ {{latexEscape period}} }
+{{#if bullets}}
+\begin{bullets}
+{{#each bullets}}
+  \item {{latexEscape this}}
+{{/each}}
+\end{bullets}
+{{/if}}
+{{/each}}
+{{/if}}
+
+%----------------------------------------------------------------------------------------
+% CERTIFICATIONS (optional)
+%----------------------------------------------------------------------------------------
+{{#if certifications}}
+\section{ {{sectionLabel "certifications" language}} }
+
+{{#each certifications}}
+{{#unless @first}}\vspace{6pt}
+{{/unless}}%
+\entryheader{ {{latexEscape name}} }{ {{latexEscape issuer}} }{ {{latexEscape date}} }
+{{/each}}
+{{/if}}
+
+%----------------------------------------------------------------------------------------
+% TALKS / PRESENTATIONS (optional)
+%----------------------------------------------------------------------------------------
+{{#if presentations}}
+\section{ {{sectionLabel "presentations" language}} }
+
+{{#each presentations}}
+{{#unless @first}}\vspace{6pt}
+{{/unless}}%
+\jobheader{ {{latexEscape role}} }{ {{latexEscape event}} }{ {{latexEscape location}} }{ {{latexEscape date}} }
+{{#if bullets}}
+\begin{bullets}
+{{#each bullets}}
+  \item {{latexEscape this}}
+{{/each}}
+\end{bullets}
+{{/if}}
+{{/each}}
+{{/if}}
+
+\end{document}

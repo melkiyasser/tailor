@@ -12,6 +12,8 @@
     "update": "node --import tsx/esm src/commands/update.ts",
     "search": "node --import tsx/esm src/commands/search.ts",
     "prep": "node --import tsx/esm src/commands/prep.ts",
+    "latex": "node --import tsx/esm src/commands/latex.ts",
+    "clean": "node --import tsx/esm src/commands/clean.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -201,6 +201,50 @@
       "humanNotes": "",
       "createdAt": "2026-04-20T16:42:39.246Z",
       "updatedAt": "2026-04-20T16:42:39.246Z"
+    },
+    {
+      "id": "20260420-hivebrite-frontend",
+      "company": "Hivebrite",
+      "role": "Frontend Engineer",
+      "archetype": "frontend",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Styled Components",
+        "TailwindCSS",
+        "Next.js",
+        "Jest",
+        "React Testing Library",
+        "Storybook",
+        "ESLint",
+        "Prettier",
+        "GitHub Actions",
+        "Cursor",
+        "Claude Code",
+        "Gemini"
+      ],
+      "companyContext": "scaleup",
+      "language": "en",
+      "hash": "7a0d69e7ef65c76a50cd9a0972d808344bfa61099ce85be774502dd7dc5b6919",
+      "score": 4.2,
+      "grade": "B",
+      "recommendation": "apply",
+      "atsScore": 92,
+      "status": "pending",
+      "appliedAt": null,
+      "dir": "outputs/20260420-hivebrite-frontend",
+      "promptVersions": {
+        "extract": "v1",
+        "score": "v1",
+        "cv": "v2",
+        "cover": "v3",
+        "ats": "v1"
+      },
+      "tweaked": false,
+      "tweakNotes": "",
+      "humanNotes": "",
+      "createdAt": "2026-04-20T19:12:22.798Z",
+      "updatedAt": "2026-04-20T19:12:22.798Z"
     }
   ]
 }

@@ -171,7 +171,7 @@ export const ContactSchema = z.object({
   name: z.string(),
   title: z.string(),                             // role title adapted per application
   email: z.string(),
-  phone: z.string().optional(),
+  phone: z.string(),
   location: z.string(),
   linkedin: z.string().optional(),
   github: z.string().optional(),
