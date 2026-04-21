@@ -47,7 +47,7 @@ export async function run(options: RunOptions): Promise<void> {
   const { jdFile, dryRun = false, tweak = false, skipInterview = false } = options
 
   costTracker.reset()
-  console.log(chalk.bold('\n🚀 career-ops-fr\n'))
+  console.log(chalk.bold('\n🚀 tailor\n'))
 
   // ── Step 1: Load profile ──────────────────────────────────────────────────
   const spinner = ora('Loading profile...').start()

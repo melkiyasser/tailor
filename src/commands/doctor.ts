@@ -167,7 +167,7 @@ check(
 // RENDER RESULTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-console.log(chalk.bold('\n🩺 career-ops-fr doctor\n'))
+console.log(chalk.bold('\n🩺 tailor doctor\n'))
 
 const passed = checks.filter(c => c.pass).length
 const total = checks.length

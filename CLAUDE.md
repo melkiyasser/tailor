@@ -1,4 +1,4 @@
-# career-ops-fr — LLM Context
+# tailor — LLM Context
 
 > Feed this file first in any development session working on this project.
 > Also feed `src/schemas/index.ts` for the full type system.

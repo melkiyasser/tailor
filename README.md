@@ -1,4 +1,4 @@
-# career-ops-fr
+# tailor
 
 AI-powered job application system for the French tech market.
 
@@ -50,8 +50,8 @@ You review. You decide. You apply.
 ### 1. Install Node dependencies
 
 ```bash
-git clone https://github.com/yacine/career-ops-fr
-cd career-ops-fr
+git clone https://github.com/yacine/tailor
+cd tailor
 npm install
 ```
 

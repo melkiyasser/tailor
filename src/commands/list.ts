@@ -28,7 +28,7 @@ Object.keys(filters).forEach(k => {
 const results = queryApplications(filters)
 const tracker = loadTracker()
 
-console.log(chalk.bold(`\n📋 career-ops-fr tracker — ${results.length}/${tracker.applications.length} applications\n`))
+console.log(chalk.bold(`\n📋 tailor tracker — ${results.length}/${tracker.applications.length} applications\n`))
 
 if (results.length === 0) {
   console.log(chalk.gray('No applications match the current filters.\n'))
