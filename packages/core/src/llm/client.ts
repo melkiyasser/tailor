@@ -1,7 +1,10 @@
 import 'dotenv/config'
 import Anthropic from '@anthropic-ai/sdk'
 import { readFileSync } from 'fs'
-import { join } from 'path'
+import { join, dirname } from 'path'
+import { fileURLToPath } from 'url'
+
+const PROMPTS_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../prompts')
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MODEL CONSTANTS
@@ -85,13 +88,13 @@ export const anthropic = new Anthropic({
 
 export function loadPrompt(name: string, partials: string[] = []): string {
   const base = readFileSync(
-    join(process.cwd(), 'prompts', `${name}.md`),
+    join(PROMPTS_DIR, `${name}.md`),
     'utf8'
   )
   if (partials.length === 0) return base
 
   const partialContents = partials.map(p =>
-    readFileSync(join(process.cwd(), 'prompts', 'partials', `${p}.md`), 'utf8')
+    readFileSync(join(PROMPTS_DIR, 'partials', `${p}.md`), 'utf8')
   )
 
   return [base, ...partialContents].join('\n\n---\n\n')

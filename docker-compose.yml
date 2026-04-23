@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - PORT=3001
+    volumes:
+      # Persist data between container restarts
+      - ./outputs:/app/outputs
+      - ./tracker.json:/app/tracker.json
+      - ./offers:/app/offers
+      # Uncomment to use your live profile instead of the baked-in copy
+      # - ./profile:/app/profile
+    restart: unless-stopped

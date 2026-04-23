@@ -52,7 +52,7 @@ Playwright would add a permanent maintenance burden for zero real benefit at Pha
 
 **Why:** The LLM should never write HTML. Separating content from presentation means:
 - Template changes don't require prompt changes
-- LaTeX export (Phase 2) is a new renderer, not a new prompt
+- LaTeX export is a new renderer, not a new prompt
 - CVContent is fully Zod-validated before rendering
 - Rendering bugs are in the template, not the LLM output
 
@@ -66,7 +66,7 @@ Playwright would add a permanent maintenance burden for zero real benefit at Pha
 
 **Why:** Puppeteer adds ~3-5 seconds and significant memory overhead. Most runs
 will result in HTML the user wants to inspect before committing to PDF.
-Keeping PDF out of the hot path makes every `npm run run-pipeline` faster.
+Keeping PDF out of the hot path makes every pipeline run faster.
 
 **Tradeoff:** Two-step process to get a PDF. Worth it.
 
@@ -116,15 +116,15 @@ Atomic rename is an OS-level guarantee on all supported platforms.
 
 ## 2026-04-19 — Prompts as external versioned .md files
 
-**Decision:** All prompts live in prompts/ as .md files with version in the filename.
-Prompt version used for each generation is logged in tracker.json.
+**Decision:** All prompts live in `packages/core/prompts/` as .md files with version
+in the filename. Prompt version used for each generation is logged in tracker.json.
 
 **Why:** Prompts are as important as code. They need version history and isolated
 editing. Logging which version generated each output is the foundation for the
 calibration loop (Phase 3) — correlating prompt versions with interview rates.
 
 **Tradeoff:** Prompts not colocated with the code that uses them. Acceptable —
-prompts/index.ts exports a loadPrompt() helper that makes the association explicit.
+`loadPrompt()` in client.ts makes the association explicit.
 
 ---
 
@@ -164,35 +164,18 @@ weights soft skills and team fit heavily.
 **Decision:** Each `## Experience` entry in cv.md carries a pool of bullets tagged with archetype
 prefixes (`[frontend]`, `[backend]`, `[devops]`, `[fullstack]`, `[mobile]`, `[all]`). Untagged
 bullets always show. Entries also carry an optional `role_variants` block mapping archetypes to
-appropriate role titles. This data is parsed into `SkillsCache.experiences` by `compress-profile.v2`.
-The CV generation step (`tailor-cv.v2`) filters bullets to the target archetype and picks the
-right role title variant before selecting the final 4 bullets per entry.
+appropriate role titles.
 
-**Why:** The experience bullets in cv.md were previously a dead zone — parsed into nothing and
-never sent to Sonnet. Sonnet was reconstructing the experience section from scratch by inferring
-company names from proof point context strings. This was fragile and blocked two real needs:
-1. Applying for a backend or devops role while your official title says "Frontend Engineer" — the
-   title is now swapped to the archetype-appropriate variant automatically.
-2. Reusing carefully written, quantified bullets (like "10x cache performance") without relying on
-   Sonnet to regenerate them from proof point summaries.
+**Why:** Sonnet was reconstructing the experience section from scratch by inferring company names
+from proof point context strings. This was fragile and blocked two real needs:
 
-**Mechanics:**
-- `compress-profile.v2.md` parses `[tag]` prefixes and `role_variants:` YAML blocks per entry.
-- `buildCVUserMessage` filters `candidateBullets` to the detected archetype before sending to Sonnet.
-- `tailor-cv.v2.md` instructs Sonnet: pick `roleVariants[archetype]` for title, select top 4 from
-  `candidateBullets`, fall back to proof-point-based generation if `experienceSources` is null.
-- Bullets with no tag or `[all]` always pass the filter — use these for universal achievements.
+1. Applying for a backend or devops role while your official title says "Frontend Engineer"
+2. Reusing carefully written, quantified bullets without relying on Sonnet to regenerate them
 
 **Tag vocabulary:** `frontend`, `backend`, `fullstack`, `devops`, `mobile`, `all`
-Multi-tag: `[frontend,fullstack]` means "include this bullet when applying for either archetype".
 
-**Tradeoff:** Tagging is a maintenance burden — new bullets must be consciously tagged.
-Untagged = always shown, which is a safe default (you just see more bullets in the pool and
-Sonnet still picks the 4 most relevant). The system degrades gracefully: if no experiences
-are in the cache, Sonnet falls back to proof-point generation as before.
-
-**Revisit if:** Tag matching becomes too coarse for very specialized roles. At that point,
-add semantic embedding similarity on bullets (Phase 3 item).
+**Tradeoff:** Tagging is a maintenance burden. Untagged = always shown (safe default).
+Degrades gracefully if no experiences in cache — Sonnet falls back to proof-point generation.
 
 ---
 
@@ -204,6 +187,91 @@ add semantic embedding similarity on bullets (Phase 3 item).
 for keyword-based relevance scoring. The LLM's job is generation, not selection.
 Determinism is a feature — same JD always selects the same proof points.
 
-**Tradeoff:** Misses semantic similarity (e.g., "performance optimization" won't
-match a tag of "core web vitals" without explicit tagging). Mitigated by good
-tagging discipline in cv.md. Phase 2: embeddings if tag matching proves insufficient.
+**Tradeoff:** Misses semantic similarity. Mitigated by good tagging discipline in cv.md.
+Phase 3: embeddings if tag matching proves insufficient.
+
+---
+
+## 2026-04-22 — Monorepo with npm workspaces
+
+**Decision:** Single git repository with three packages: `packages/core`, `apps/cli`, `apps/api`.
+
+**Why:** Started as a pure CLI tool. Adding a REST API (for the Next.js dashboard) required
+a clean separation between business logic and delivery mechanism. Options considered:
+
+- **Wrap the CLI with an API** — rejected. The CLI is procedure-first (`void` returns,
+  `inquirer` prompts baked in). Wrapping it produces permanent duct-tape architecture.
+- **Separate repos** — rejected. Schemas drift, prompt versions diverge, bug fixes
+  need to be applied twice. Single dev → no real benefit from isolation.
+- **Monorepo with workspaces** — chosen. One `npm install`, one git history,
+  shared types with zero overhead. CLI and API consume the same `@tailor/core`.
+
+**Structure:**
+- `packages/core` — pure business logic, no CLI, no HTTP. `runHeadless()` returns data.
+- `apps/cli` — wraps core with `inquirer`/`ora`/`chalk`. `run()` is interactive.
+- `apps/api` — wraps core with Fastify routes. Thin layer, all logic in core.
+
+**Tradeoff:** All scripts must run from the monorepo root (CWD = root) for data path
+resolution. `npm run doctor`, not `npm run -w @tailor/cli doctor`.
+
+---
+
+## 2026-04-22 — prompts/ and templates/ live in packages/core, not project root
+
+**Decision:** LLM prompt files and Handlebars templates moved from root into `packages/core/`.
+Loaded via `import.meta.url` instead of `process.cwd()`.
+
+**Why:** Prompts and templates are app logic — owned by core, versioned alongside the
+LLM functions that use them. Keeping them at root was an artifact of the original
+single-package structure. In the monorepo, `packages/core` should be self-contained:
+clone it and it works, no dependency on root-level assets.
+
+**Contrast with profile/:** profile/ stays at root because it is user data
+(cv.md is human-authored, prefs.json is personal config). Data is not code.
+
+**Tradeoff:** `loadPrompt()` and `TEMPLATES_DIR` now use `import.meta.url` path resolution.
+Works correctly when run via tsx (dev) or compiled (prod). Doctor and health checks
+updated to look in `packages/core/prompts` and `packages/core/templates`.
+
+---
+
+## 2026-04-22 — Fastify over Express for the API
+
+**Decision:** `apps/api` uses Fastify 4.x, not Express.
+
+**Why:** Fastify has native TypeScript support, built-in schema validation hooks,
+~2x faster request handling, and a plugin system that handles CORS/static files
+cleanly. For a local single-user API the performance difference is irrelevant,
+but the native TypeScript ergonomics (typed request/reply, plugin types) are better
+day-to-day than Express + DefinitelyTyped.
+
+**Tradeoff:** Less StackOverflow coverage than Express. Acceptable for a focused API.
+
+---
+
+## 2026-04-22 — No job queue in the API (single-user, in-memory flag)
+
+**Decision:** Pipeline concurrency guard is a module-level boolean (`pipelineRunning`),
+not BullMQ + Redis.
+
+**Why:** The tool is single-user running locally. A job queue solves concurrent requests
+from multiple users. One pipeline at a time is the correct constraint here — if a second
+request arrives while one is running, return 409. No Redis process, no queue overhead,
+no persistence concern.
+
+**Revisit if:** Tool is ever adapted for multi-user / hosted use.
+
+---
+
+## 2026-04-22 — No streaming in the API (single long-running POST)
+
+**Decision:** `POST /api/applications/run` waits for the full pipeline to finish
+(~30-60s) and returns the complete result as JSON. No SSE, no WebSocket.
+
+**Why:** The dashboard shows a loading state during the run. Users don't need to
+watch step-by-step progress in the UI — a spinner is sufficient UX. SSE adds
+implementation complexity on both server and client for marginal UX gain.
+
+**Revisit if:** Pipeline time exceeds 90s, or users find the wait frustrating.
+Migration path: replace the POST body with SSE events — `runHeadless()` already
+supports an `onProgress` callback hook point.

@@ -1,9 +1,10 @@
 import { readFileSync, writeFileSync, renameSync } from 'fs'
-import { join } from 'path'
+import { join, dirname } from 'path'
+import { fileURLToPath } from 'url'
 import Handlebars from 'handlebars'
 import type { CVContent } from './schemas/index.js'
 
-const TEMPLATES_DIR = join(process.cwd(), 'templates')
+const TEMPLATES_DIR = join(dirname(fileURLToPath(import.meta.url)), '../templates')
 
 // ─────────────────────────────────────────────────────────────────────────────
 // HANDLEBARS HELPERS

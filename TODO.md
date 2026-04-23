@@ -2,7 +2,7 @@
 
 ## Phase 1 — Done ✅
 
-- [x] All Zod schemas (src/schemas/index.ts)
+- [x] All Zod schemas
 - [x] LLM client with model routing, streaming, retry, error classes
 - [x] JD extraction (Haiku)
 - [x] Fit scoring (Haiku)
@@ -15,77 +15,71 @@
 - [x] Profile interview (build-profile)
 - [x] Atomic file writes + file lock on tracker
 - [x] Full pipeline orchestration
-- [x] CLI commands: build-profile, run, pdf, list, update, search
-- [x] Awesome-CV-style HTML template (Handlebars)
+- [x] CLI commands: build-profile, run, pdf, list, update, search, latex, clean
+- [x] Awesome-CV-style HTML + LaTeX templates (Handlebars)
 - [x] All prompts + locale partials (FR/EN)
 - [x] Master cv.md template
-- [x] CLAUDE.md, DECISIONS.md, DOCUMENTATION.md
+- [x] Fill in profile/cv.md with real experience
+- [x] Test pipeline end to end on real JDs
 
-## Phase 1 — Remaining (run to validate)
+## Phase 2 — Monorepo + API — Done ✅
 
-- [ ] Fill in profile/cv.md with real experience
-- [ ] Test build-profile end to end
-- [ ] Test run pipeline on a real JD
-- [ ] Validate HTML output visually in browser
-- [ ] Test PDF generation
-- [ ] Fix any issues found during real use
+- [x] Monorepo with npm workspaces (packages/core, apps/cli, apps/api)
+- [x] Extract @tailor/core — all business logic, no CLI/HTTP coupling
+- [x] Move prompts/ and templates/ into packages/core (loaded via import.meta.url)
+- [x] runHeadless() — headless pipeline entry point, returns PipelineResult
+- [x] Fastify REST API (apps/api) with all routes
+- [x] Docker support (Dockerfile + docker-compose.yml)
+- [x] TypeScript project references (composite + references)
+- [x] Updated CLAUDE.md, DECISIONS.md, README.md, DASHBOARD.md
 
-## Phase 2 — Planned
+## Phase 3 — Dashboard — Next 🔜
 
-- [ ] Interview Q&A generator from context.md
+- [ ] Next.js + shadcn/ui dashboard (separate repo: tailor-dashboard)
+      See DASHBOARD.md for full spec, API contract, and AI session briefing
+
+## Phase 4 — Intelligence features
+
+- [ ] Interview prep generator
       Input: outputs/[id]/context.md
       Output: 10 likely questions + suggested answers based on proof points
-      Command: npm run prep -- [id]
+      API: POST /api/applications/:id/prep
+      CLI: npm run prep -- [id]
 
 - [ ] Follow-up trigger
       Reads tracker.json, flags applications with no update after 7 days
-      Outputs ready-to-send follow-up message per flagged application
-      Command: npm run followup
+      API: GET /api/applications/followups
+      Output: list of stale applications + ready-to-send follow-up message
 
 - [ ] Rejection pattern tracker
       After 20+ applications with outcomes, analyze where rejections cluster
-      Command: npm run analyse
+      API: GET /api/insights/rejections
       Output: summary of patterns (seniority level, stack gaps, company size)
-
-- [ ] Cover letter tone variants
-      Same content, two versions: formal (FR enterprise) and direct (startup)
-      Flag: npm run run-pipeline -- --jd file.txt --cover-variants
 
 - [ ] Skills gap log
       Every scoring step writes missing skills to gaps.json
       After 10+ applications: ranked list of most frequently missing skills
-      Command: npm run gaps
+      API: GET /api/insights/gaps
 
 - [ ] Hash dedup improvement
       Current: SHA-256 of first 500 chars of raw text
       Problem: reposted jobs with different intros get re-evaluated
       Fix: hash the requirements array from ExtractedJD instead
 
-## Phase 3 — Community ready
+## Phase 5 — Scale
 
 - [ ] Calibration loop
       Track prompt version vs interview rate in tracker.json
       After 30+ applications: correlate prompt versions with outcomes
       Allows systematic prompt improvement with real data
 
-- [ ] LaTeX export (--latex flag)
-      Renderer: renderToLatex(content: CVContent) → .tex string
-      Uses real Awesome-CV .cls file
-      Compiles with XeLaTeX if available, falls back to HTML
-      No prompt changes needed — same CVContent JSON input
-
 - [ ] URL scraping mode (optional)
       Playwright-based JD extraction from URL
-      Flag: npm run run-pipeline -- --url https://...
-      Falls back to paste mode if scraping fails
+      Flag: POST /api/applications/run with { jdUrl } instead of { jdText }
 
-- [ ] Notion tracker integration (optional)
-      Push tracker.json entries to a Notion database
-      Flag: --sync-notion
-
-- [ ] README for public release
-      Setup guide, commands reference, cv.md structure guide
-      Screenshots of output
+- [ ] SQLite migration (if tracker.json exceeds 500 entries)
+      Same ApplicationRecord schema maps cleanly to SQLite
+      Drop-in replacement for tracker.ts functions
 
 ## Icebox
 
@@ -95,11 +89,8 @@
 
 - [ ] LinkedIn outreach generator
       From context.md, generate a short personalized outreach message
+      API: POST /api/applications/:id/outreach
 
 - [ ] Company research digest
       Before interview, generate 1-page brief from company public pages
-      Command: npm run research -- [id]
-
-- [ ] Web UI wrapper (Vite)
-      Thin frontend over the same pipeline
-      For users not comfortable with CLI
+      API: POST /api/applications/:id/research

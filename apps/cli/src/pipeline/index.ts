@@ -4,29 +4,29 @@ import chalk from 'chalk'
 import ora from 'ora'
 import inquirer from 'inquirer'
 
-import { loadPrefs, loadSkillsCache } from '../profile.js'
-import { extractJD } from '../llm/extract.js'
-import { scoreFit } from '../llm/score.js'
-import { generateCV } from '../llm/generate-cv.js'
-import { generateCover } from '../llm/generate-cover.js'
-import { checkATS } from '../llm/ats-check.js'
+import { loadPrefs, loadSkillsCache } from '@tailor/core'
+import { extractJD } from '@tailor/core'
+import { scoreFit } from '@tailor/core'
+import { generateCV } from '@tailor/core'
+import { generateCover } from '@tailor/core'
+import { checkATS } from '@tailor/core'
 import {
   detectGaps,
   generateInterviewQuestions,
   formatProofPoint,
   formatProofPointMarkdown,
-} from '../llm/interview.js'
+} from '@tailor/core'
 import { assembleContext } from './context.js'
 import { generateApplicationId } from './proofs.js'
 import {
   findByHash,
   appendApplication,
   ensureOutputDir,
-} from '../tracker.js'
-import { writeOutputs, buildContextMd, renderCVtoHTML } from '../output.js'
-import { LIMITS, PipelineError, costTracker } from '../llm/client.js'
-import { appendProofPointToCV } from '../profile.js'
-import type { ProofPoint } from '../schemas/index.js'
+} from '@tailor/core'
+import { writeOutputs, buildContextMd, renderCVtoHTML } from '@tailor/core'
+import { LIMITS, PipelineError, costTracker } from '@tailor/core'
+import { appendProofPointToCV } from '@tailor/core'
+import type { ProofPoint } from '@tailor/core'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // RUN OPTIONS

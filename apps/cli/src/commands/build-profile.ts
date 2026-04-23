@@ -11,9 +11,9 @@ import {
   parseSkillCategories,
   parseLanguages,
   deriveStack,
-} from '../profile.js'
-import { callLLM, loadPrompt, MODELS, LLMError } from '../llm/client.js'
-import { formatProofPoint, formatProofPointMarkdown } from '../llm/interview.js'
+} from '@tailor/core'
+import { callLLM, loadPrompt, MODELS, LLMError } from '@tailor/core'
+import { formatProofPoint, formatProofPointMarkdown } from '@tailor/core'
 import { z } from 'zod'
 
 const args = process.argv.slice(2)

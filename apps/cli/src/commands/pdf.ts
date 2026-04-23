@@ -4,7 +4,7 @@ import { join } from 'path'
 import puppeteer from 'puppeteer'
 import chalk from 'chalk'
 import ora from 'ora'
-import { PipelineError } from '../llm/client.js'
+import { PipelineError } from '@tailor/core'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CLI: npm run pdf -- <application-id> [--cv] [--cover]

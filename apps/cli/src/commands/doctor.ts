@@ -8,7 +8,8 @@
 
 import 'dotenv/config'
 import { existsSync, readFileSync, statSync } from 'fs'
-import { join } from 'path'
+import { join, dirname } from 'path'
+import { fileURLToPath } from 'url'
 import chalk from 'chalk'
 
 interface Check {
@@ -20,6 +21,7 @@ interface Check {
 
 const checks: Check[] = []
 const cwd = process.cwd()
+const CORE_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../../../packages/core')
 
 function check(label: string, pass: boolean, message: string, fix?: string) {
   checks.push({ label, pass, message, fix })
@@ -135,7 +137,7 @@ const promptsExist = [
   'extract-jd.v1.md', 'score-fit.v1.md', 'tailor-cv.v2.md',
   'cover-letter.v3.md', 'ats-check.v1.md', 'compress-meta.v1.md',
   'interview-jd.v1.md', 'interview-profile.v1.md', 'format-proof-point.v1.md',
-].every(f => existsSync(join(cwd, 'prompts', f)))
+].every(f => existsSync(join(CORE_DIR, 'prompts', f)))
 check(
   'prompts/',
   promptsExist,
@@ -145,8 +147,8 @@ check(
 
 // ── 9. templates ─────────────────────────────────────────────────────────────
 const templatesExist =
-  existsSync(join(cwd, 'templates', 'cv.html')) &&
-  existsSync(join(cwd, 'templates', 'cover.html'))
+  existsSync(join(CORE_DIR, 'templates', 'cv.html')) &&
+  existsSync(join(CORE_DIR, 'templates', 'cover.html'))
 check(
   'templates/',
   templatesExist,

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import chalk from 'chalk'
-import { queryApplications, loadTracker } from '../tracker.js'
-import type { ApplicationStatus } from '../schemas/index.js'
+import { queryApplications, loadTracker } from '@tailor/core'
+import type { ApplicationStatus } from '@tailor/core'
 
 const args = process.argv.slice(2)
 

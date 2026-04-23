@@ -2,9 +2,9 @@
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
 import chalk from 'chalk'
-import { CVContentSchema } from '../schemas/index.js'
-import { renderCVtoLaTeX, renderCoverToLaTeX, writeAtomic } from '../output.js'
-import { PipelineError } from '../llm/client.js'
+import { CVContentSchema } from '@tailor/core'
+import { renderCVtoLaTeX, renderCoverToLaTeX, writeAtomic } from '@tailor/core'
+import { PipelineError } from '@tailor/core'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CLI: npm run latex -- <application-id> [--fr|--en]

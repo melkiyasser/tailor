@@ -1,0 +1,29 @@
+{
+  "name": "@tailor/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "doctor":        "node --import tsx/esm src/commands/doctor.ts",
+    "build-profile": "node --import tsx/esm src/commands/build-profile.ts",
+    "run-pipeline":  "node --import tsx/esm src/commands/run.ts",
+    "pdf":           "node --import tsx/esm src/commands/pdf.ts",
+    "list":          "node --import tsx/esm src/commands/list.ts",
+    "update":        "node --import tsx/esm src/commands/update.ts",
+    "search":        "node --import tsx/esm src/commands/search.ts",
+    "prep":          "node --import tsx/esm src/commands/prep.ts",
+    "latex":         "node --import tsx/esm src/commands/latex.ts",
+    "clean":         "node --import tsx/esm src/commands/clean.ts"
+  },
+  "dependencies": {
+    "@tailor/core": "*",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "inquirer": "^10.1.0",
+    "puppeteer": "^22.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

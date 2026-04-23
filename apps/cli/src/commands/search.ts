@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import chalk from 'chalk'
-import { queryApplications } from '../tracker.js'
-import type { ApplicationStatus } from '../schemas/index.js'
+import { queryApplications } from '@tailor/core'
+import type { ApplicationStatus } from '@tailor/core'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CLI: npm run search -- --stack react --archetype frontend --status applied
