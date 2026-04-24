@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { run } from '../pipeline/index.js'
-import { PipelineError } from '../llm/client.js'
+import { PipelineError } from '@tailor/core'
 import chalk from 'chalk'
 
 // ─────────────────────────────────────────────────────────────────────────────

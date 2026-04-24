@@ -151,6 +151,22 @@ function writeAtomic(tracker: Tracker): void {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// DELETE APPLICATION
+// Removes a record from tracker.json atomically. Does NOT delete output files
+// (caller is responsible for cleanup).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function deleteApplication(id: string): void {
+  withLock(() => {
+    const tracker = loadTracker()
+    const idx = tracker.applications.findIndex(a => a.id === id)
+    if (idx === -1) throw new TrackerError(`Application not found: ${id}`)
+    tracker.applications.splice(idx, 1)
+    writeAtomic(tracker)
+  })
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // ENSURE OUTPUT DIR
 // Creates outputs/[id]/ directory if it doesn't exist.
 // ─────────────────────────────────────────────────────────────────────────────

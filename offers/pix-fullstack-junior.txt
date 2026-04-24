@@ -1,0 +1,109 @@
+Développeur / Développeuse Full-Stack junior
+Direction Engineering et DSI · Paris · Hybride
+CDI
+
+==============================
+QUI SOMMES-NOUS
+==============================
+
+Chez Pix, nous travaillons pour permettre à chaque citoyen de mesurer, d'améliorer et de valoriser tout au long de sa vie son niveau de maîtrise des usages numériques.
+
+Comment ?
+
+- En développant une plateforme en ligne gratuite adaptée à tous les niveaux pour s'auto-évaluer et progresser dans 5 grands domaines du numérique,
+- En proposant une expérience ludique via des questions-défis apprenants et des activités interactives axées sur la pratique,
+- En valorisant les acquis via le passage de la Certification Pix, reconnue par l'Etat et le monde professionnel,
+- En outillant les acteurs de l'enseignement, de la formation professionnelle, de l'insertion et de la médiation numérique, en France et à l'international.
+
+Aujourd'hui, Pix c'est :
+- 7 millions d'utilisateurs par an
+- + de 7 millions de Certification Pix passées
+- Utilisé dans 40 pays
+
+==============================
+LA DIRECTION ENGINEERING ET LES MISSIONS
+==============================
+
+Intégré(e) au sein de l'équipe de développement, vous interviendrez sur l'ensemble des activités inhérentes à la fabrication et la mise en oeuvre d'un service public numérique accessible au plus grand nombre :
+
+- Étude et conception avec les experts métiers et autres membres de l'organisation,
+- Participation et animation des rituels agiles,
+- Développement en équipe selon les bonnes pratiques d'artisanat logiciel,
+- Administration et aide au support ou aux personnes de l'organisation, recrutement, etc.
+
+Challenges à relever :
+- Passer à l'échelle en termes d'utilisateurs, de fonctionnalités, de métiers concernés et d'impact sur la société,
+- Mettre en place une solution de gestion de comptes respectueuse de la vie privée, sécurisée et interconnectée (ENT / GAR, FranceConnect, autres SI ou dispositifs partenaires),
+- Fournir un service de qualité et une expérience utilisateur adaptée pour tous,
+- Contribuer à faire grandir l'organisation dans ses façons de faire et ses interactions tout en conservant un état d'esprit moderne et solidaire.
+
+Stack technique :
+- API Node.js / Hapi.js au format JSON:API
+- Plusieurs applications front-end Ember.js
+- Base de données utilisateurs PostgreSQL
+- Base de données référentielles (contenus pédagogiques) Airtable
+- Cache de données référentielles Redis
+- CMS headless (prismic.io) pour le contenu éditorial / institutionnel
+- Déployé, hébergé et administré sur le PaaS français Scalingo
+- Orchestré par GitHub / CircleCI
+
+Autres caractéristiques :
+- Code Open Source
+- Démarche produit centrée sur les utilisateurs, dans un contexte startup
+- Culture agile, en accord avec le manifeste agile
+- Après-midi par itération dédiée aux ateliers / travaux d'améliorations et de veille techniques
+- Autonomie et responsabilisation encouragées
+- Télétravail très présent
+
+==============================
+TYPE D'EMPLOI
+==============================
+
+CDI ou mise à disposition pour les agents de la fonction publique.
+
+==============================
+AVANTAGES
+==============================
+
+- Onboarding complet à la découverte de l'intégralité des équipes
+- Invitations aux panels, démos, et ateliers de conception ouverts à tous
+- Titres restaurant 12,10 €/jour travaillé avec une prise en charge à 60 %
+- 25 jours de congés payés + 20 jours de RTT par an
+- Prime de fin d'année pouvant atteindre jusqu'à 10% du brut annuel
+- Mutuelle et prévoyance santé prises en charge à hauteur de 15€ par mois
+- Panier de fruit livré chaque semaine
+- Accès à plus de 1500 enseignes de salles sport à tarif réduit avec Gymlib
+- Télétravail partiel possible + enveloppe de 450 € sur 3 ans pour aménagement + indemnisation de 253,44 € par an
+- Grande cafétéria et expressos illimités
+
+==============================
+PROFIL RECHERCHÉ
+==============================
+
+Valeurs recherchées (par ordre de priorité) :
+- Solidaire un peu plus qu'expert
+- Pragmatique un peu plus que perfectionniste
+- Efficace un peu plus que productif
+- Audacieux un peu plus que patient
+
+Compétences opérationnelles :
+- Connaissance du développement Web full-stack, ses concepts et ses standards
+- JavaScript comme langage de prédilection
+- Connaissance d'un framework Web
+- Développement d'API Web et d'applications back-end
+- Expérience avec une base de données SQL
+- Pratique de l'artisanat logiciel
+- Goût pour le travail en équipe agile
+- Curiosité et veille technique active
+- Envie d'apprendre et de progresser
+
+Candidature : CV + Lettre de motivation
+
+==============================
+LOCALISATION & CONTRAT
+==============================
+
+Département : Direction Engineering et DSI
+Localisation : Paris
+Remote : Hybride
+Type de contrat : CDI

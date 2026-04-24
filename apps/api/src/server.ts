@@ -9,6 +9,7 @@ import { existsSync } from 'fs'
 import { applicationsRoutes } from './routes/applications.js'
 import { profileRoutes } from './routes/profile.js'
 import { healthRoutes } from './routes/health.js'
+import { offersRoutes } from './routes/offers.js'
 
 const PORT = Number(process.env.PORT ?? 3001)
 const ROOT = process.cwd()   // monorepo root — all data files live here
@@ -29,6 +30,7 @@ if (existsSync(join(ROOT, 'outputs'))) {
 await app.register(healthRoutes, { prefix: '/api' })
 await app.register(profileRoutes, { prefix: '/api/profile' })
 await app.register(applicationsRoutes, { prefix: '/api/applications' })
+await app.register(offersRoutes, { prefix: '/api/offers' })
 
 app.setErrorHandler((err, _req, reply) => {
   const status = err.statusCode ?? 500

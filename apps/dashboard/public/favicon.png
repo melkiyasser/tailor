@@ -1,0 +1,11 @@
+PLACEHOLDER — replace this file with a 512×512 PNG of the 🪡 emoji.
+
+Recommended tools:
+  • https://favicon.io/emoji-favicons/ → search "thread" → download the zip → use favicon.ico + android-chrome-512x512.png
+  • Or: macOS Screenshot of the emoji at large size → resize to 512×512 in Preview
+
+Files to drop into public/:
+  favicon.ico          (16, 32, 48px multi-size — replaces this placeholder)
+  favicon-192.png      (192×192 PNG)
+  favicon-512.png      (512×512 PNG)
+  apple-touch-icon.png (180×180 PNG — used by iOS Safari when added to home screen)

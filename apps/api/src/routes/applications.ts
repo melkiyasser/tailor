@@ -1,14 +1,21 @@
-import type { FastifyInstance, FastifyRequest } from 'fastify'
-import { readFileSync, existsSync, readdirSync } from 'fs'
+import type { FastifyInstance } from 'fastify'
+import { readFileSync, existsSync, readdirSync, rmSync } from 'fs'
 import { join } from 'path'
+import { spawn } from 'child_process'
 
 import {
   queryApplications,
   updateApplication,
+  deleteApplication,
   loadTracker,
   runHeadless,
   PipelineError,
   TrackerError,
+  CVContentSchema,
+  renderCVtoHTML,
+  renderCVtoLaTeX,
+  renderCoverToLaTeX,
+  writeAtomic,
   type ApplicationStatus,
 } from '@tailor/core'
 
@@ -136,5 +143,141 @@ export async function applicationsRoutes(app: FastifyInstance) {
         : 'text/plain'
 
     reply.type(contentType).send(content)
+  })
+
+  // ── DELETE /api/applications/:id ─────────────────────────────────────────
+  // Remove application from tracker + delete output directory
+  app.delete('/:id', async (req, reply) => {
+    const { id } = req.params as { id: string }
+    if (id.includes('/') || id.includes('..')) {
+      return reply.status(400).send({ error: 'Invalid id' })
+    }
+    try {
+      deleteApplication(id)
+    } catch (err) {
+      if (err instanceof TrackerError) return reply.status(404).send({ error: err.message })
+      throw err
+    }
+    const dir = join(ROOT, 'outputs', id)
+    if (existsSync(dir)) rmSync(dir, { recursive: true, force: true })
+    reply.status(204).send()
+  })
+
+  // ── PUT /api/applications/:id/cv ──────────────────────────────────────────
+  // Overwrite cv.json + re-render cv.html from new content
+  app.put('/:id/cv', async (req, reply) => {
+    const { id } = req.params as { id: string }
+    const dir = join(ROOT, 'outputs', id)
+    if (!existsSync(dir)) return reply.status(404).send({ error: `Application ${id} not found` })
+
+    const parsed = CVContentSchema.safeParse(req.body)
+    if (!parsed.success) {
+      return reply.status(400).send({ error: parsed.error.message })
+    }
+
+    // Detect language from context.md so re-render uses the right locale
+    let language: 'fr' | 'en' = 'fr'
+    const ctxPath = join(dir, 'context.md')
+    if (existsSync(ctxPath)) {
+      const ctx = readFileSync(ctxPath, 'utf8')
+      const match = ctx.match(/language:\s*(fr|en)/)
+      if (match) language = match[1] as 'fr' | 'en'
+    }
+
+    writeAtomic(join(dir, 'cv.json'), JSON.stringify(parsed.data, null, 2))
+    writeAtomic(join(dir, 'cv.html'), renderCVtoHTML(parsed.data, language))
+    reply.send({ ok: true })
+  })
+
+  // ── PUT /api/applications/:id/cover ──────────────────────────────────────
+  // Overwrite cover.html with raw HTML string
+  app.put('/:id/cover', async (req, reply) => {
+    const { id } = req.params as { id: string }
+    const dir = join(ROOT, 'outputs', id)
+    if (!existsSync(dir)) return reply.status(404).send({ error: `Application ${id} not found` })
+
+    const { html } = req.body as { html: string }
+    if (!html || typeof html !== 'string') {
+      return reply.status(400).send({ error: 'html field is required' })
+    }
+    writeAtomic(join(dir, 'cover.html'), html)
+    reply.send({ ok: true })
+  })
+
+  // ── POST /api/applications/:id/latex ─────────────────────────────────────
+  // Generate cv.tex + cover.tex from cv.json
+  app.post('/:id/latex', async (req, reply) => {
+    const { id } = req.params as { id: string }
+    const dir = join(ROOT, 'outputs', id)
+    if (!existsSync(dir)) return reply.status(404).send({ error: `Application ${id} not found` })
+
+    const cvJsonPath = join(dir, 'cv.json')
+    if (!existsSync(cvJsonPath)) return reply.status(404).send({ error: 'cv.json not found — run the pipeline first' })
+
+    const parsed = CVContentSchema.safeParse(JSON.parse(readFileSync(cvJsonPath, 'utf8')))
+    if (!parsed.success) return reply.status(400).send({ error: 'cv.json is invalid' })
+
+    let language: 'fr' | 'en' = 'fr'
+    const ctxPath = join(dir, 'context.md')
+    if (existsSync(ctxPath)) {
+      const ctx = readFileSync(ctxPath, 'utf8')
+      const match = ctx.match(/language:\s*(fr|en)/)
+      if (match) language = match[1] as 'fr' | 'en'
+    }
+
+    const cvTex = renderCVtoLaTeX(parsed.data, language)
+    writeAtomic(join(dir, 'cv.tex'), cvTex)
+
+    const coverHtmlPath = join(dir, 'cover.html')
+    if (existsSync(coverHtmlPath)) {
+      const bodyHtml = readFileSync(coverHtmlPath, 'utf8')
+      // Extract company/role from context.md
+      let company = '', role = ''
+      if (existsSync(ctxPath)) {
+        const ctx = readFileSync(ctxPath, 'utf8')
+        company = ctx.match(/company:\s*(.+)/)?.[1]?.trim() ?? ''
+        role    = ctx.match(/role:\s*(.+)/)?.[1]?.trim() ?? ''
+      }
+      const { contact } = parsed.data
+      const coverTex = renderCoverToLaTeX({
+        bodyHtml, language, company, role,
+        name: contact.name, title: contact.title,
+        email: contact.email, location: contact.location,
+        linkedin: contact.linkedin, github: contact.github,
+      })
+      writeAtomic(join(dir, 'cover.tex'), coverTex)
+    }
+
+    reply.send({
+      ok: true,
+      files: [
+        { name: 'cv.tex', url: `/outputs/${id}/cv.tex` },
+        ...(existsSync(join(dir, 'cover.tex')) ? [{ name: 'cover.tex', url: `/outputs/${id}/cover.tex` }] : []),
+      ],
+    })
+  })
+
+  // ── POST /api/applications/:id/pdf ───────────────────────────────────────
+  // Generate PDF from HTML via puppeteer (spawns CLI to avoid bundling puppeteer in API)
+  app.post('/:id/pdf', async (req, reply) => {
+    const { id } = req.params as { id: string }
+    const dir = join(ROOT, 'outputs', id)
+    if (!existsSync(dir)) return reply.status(404).send({ error: `Application ${id} not found` })
+
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn(
+        'node',
+        ['--import', 'tsx/esm', 'apps/cli/src/commands/pdf.ts', id],
+        { cwd: ROOT, env: { ...process.env }, stdio: 'inherit' }
+      )
+      child.on('close', code => code === 0 ? resolve() : reject(new Error(`pdf exited ${code}`)))
+      child.on('error', reject)
+    })
+
+    const files = readdirSync(dir)
+      .filter(f => f.endsWith('.pdf'))
+      .map(name => ({ name, url: `/outputs/${id}/${name}` }))
+
+    reply.send({ ok: true, files })
   })
 }

@@ -16,8 +16,7 @@ import {
   formatProofPoint,
   formatProofPointMarkdown,
 } from '@tailor/core'
-import { assembleContext } from './context.js'
-import { generateApplicationId } from './proofs.js'
+import { assembleContext, generateApplicationId } from '@tailor/core'
 import {
   findByHash,
   appendApplication,

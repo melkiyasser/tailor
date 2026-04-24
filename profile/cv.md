@@ -250,6 +250,76 @@ impact: Suivi de la supervision des services en production via Grafana/Prometheu
 context: Chez Rakuten France. Monitoring du système de traduction LLM en production (PP002/PP003) et supervision générale de l'infrastructure microservices.
 stack: Grafana, Prometheus, Kibana, Docker, Kubernetes
 
+### [PP033] ESLint v9 flat config migration — 50 packages monorepo
+tags: eslint, eslint-v9, flat-config, typescript, monorepo, lerna, developer-experience, tooling, configuration
+scope: work
+impact: Migrated a 50-package monorepo from legacy ESLint config to ESLint v9 flat config, refactoring the shared eslint-config-rakuten package and rolling it out across all 50 packages in a single coordinated effort.
+context: At Rakuten France, solo initiative to unblock the pipeline and align the monorepo with ESLint v9 breaking changes. Full ownership from shared config rewrite to per-package rollout.
+stack: ESLint v9, TypeScript, Lerna, pnpm, Node.js
+
+### [PP034] PR validation GitHub Actions — Cypress, Jest, automated comment reporting
+tags: github-actions, cypress, jest, ci/cd, monorepo, testing-automation, pr-automation, jenkins-migration, workflow-orchestration
+scope: work
+impact: Built the @rakutenfrance monorepo monorepo PR validation workflow from scratch — orchestrating headless Cypress and Jest in CI, posting structured test summaries as live PR comments via GitHub API, and deleting 353 lines of legacy Jenkinsfiles.
+context: At Rakuten France, sole owner of the @rakutenfrance monorepo CI infrastructure. Required solving self-hosted runner Cypress deps, pnpm caching, disk space management, and GitHub bot comment deduplication across 44 commits.
+stack: GitHub Actions, Cypress, Jest, pnpm, GitHub API, Node.js, Chrome headless
+
+### [PP035] GroupedDropzone + GroupedSortableGallery — new MUI components (RFR-4194)
+tags: react, material-ui, component-library, storybook, jest, cypress, typescript, drag-and-drop, file-upload, monorepo
+scope: work
+impact: Shipped two net-new MUI components — GroupedDropzone (photo placeholders, drag-and-drop reorder) and GroupedSortableGallery — delivering 2000+ lines of component code, Storybook stories, and Jest + Storybook interaction tests in a single ticket.
+context: At Rakuten France, built for the C2C marketplace listing flow. Full ownership from component design to test coverage.
+stack: React, Material UI v5, TypeScript, Storybook, Jest, CSS Modules
+
+### [PP036] Design tokens → MUI Typography component
+tags: design-systems, design-tokens, material-ui, typography, css-variables, storybook, typescript, figma
+scope: work
+impact: Created a Typography wrapper component that maps Figma DSM tokens to CSS custom properties, delivering 510 lines of typed token definitions and component code with Storybook stories for all variants.
+context: At Rakuten France, first integration of the Design System Manager (DSM) token layer into the @rakutenfrance/mui library. Piloted cross-package reuse via a ClubRTransfer proof-of-concept.
+stack: Material UI v5, TypeScript, CSS custom properties, Storybook, Figma DSM
+
+### [PP037] MarketplaceContext provider + Tolgee locale detectors
+tags: react, context-api, tolgee, i18n, typescript, storybook, internationalization, feature-flags, monorepo
+scope: work
+impact: Architected MarketplaceContext (React provider + feature flags + locale detectors) inside the tolgee-provider package, enabling marketplace-scoped translation behavior across consuming apps without per-app config.
+context: At Rakuten France, foundational piece of the international marketplace expansion. Designed the full abstraction — MarketplaceContext, MarketplaceFeature, and refactored detectors.ts — and documented the integration in the header Storybook.
+stack: React, TypeScript, Tolgee, Context API, Storybook
+
+### [PP038] Translation cache config in config-service
+tags: caching, config, typescript, performance, monorepo, lerna, llm, translation, tuning
+scope: work
+impact: Exposed TTL, maxCacheItems, and maxCacheSizeBytes (defaulting to 300MB / 100K items / 10min) as env-driven config in the shared config-service, letting any consuming app tune the LLM translation cache without touching the library.
+context: At Rakuten France, complementing the LLM translation architecture (PP002/PP003). Config-service is the shared runtime config layer consumed by all Next.js apps in the monorepo.
+stack: TypeScript, Node.js, config-service, environment variables
+
+### [PP039] Race condition fix — GTM sendEvent duplicate API calls
+tags: react, hooks, race-condition, bug-fix, gtm, analytics, cypress, concurrency, testing
+scope: work
+impact: Fixed a concurrency bug in the gtm-provider React hook causing duplicate API calls when multiple sendEvent executions fired simultaneously, adding a Cypress assertion (should have length 1) to lock the fix against regression.
+context: At Rakuten France, the gtm-provider is shared across all teams — a silent duplicate-call bug was inflating analytics data. Diagnosed and fixed the queuing logic in hooks.tsx.
+stack: React, TypeScript, Cypress, GTM, hooks
+
+### [PP040] Marketing Banner component + MSW migration in Storybook (header)
+tags: react, material-ui, storybook, msw, mocking, component-library, marketing, api-integration, typescript
+scope: work
+impact: Built the MarketingBanner component (page-targeting logic, getActiveBanner utility, 227 lines across 11 files) integrated into the shared header, and migrated Storybook API mocking from fetch-mock to MSW for reliable handler isolation.
+context: At Rakuten France, the header package is shared across all product teams. The MSW migration unblocked reliable Storybook interaction testing for any component that depends on marketing API responses.
+stack: React, TypeScript, Material UI, MSW, Storybook, Next.js
+
+### [PP041] TypeScript "jump to source" fix — 49-package tsconfig
+tags: typescript, monorepo, developer-experience, tsconfig, declarationmap, tooling, dx
+scope: work
+impact: Restored VS Code "Go to Definition" navigation to TypeScript source files across all 49 packages in @rakutenfrance monorepo by fixing declarationMap inheritance in the shared tsconfig.base.json.
+context: At Rakuten France, the bug forced developers to land on .d.ts declaration files instead of source — silently degrading DX across every team consuming @rakutenfrance monorepo packages. Root-caused to a missing tsconfig inheritance chain.
+stack: TypeScript, tsconfig, VS Code, monorepo
+
+### [PP042] GitHub Copilot auto-reviewer in PR validation pipeline
+tags: github-actions, github-copilot, ai, automation, developer-experience, code-review, ci/cd
+scope: work
+impact: Automated GitHub Copilot as a mandatory PR reviewer in the @rakutenfrance monorepo validation workflow, adding AI code review to every pull request without manual assignment.
+context: At Rakuten France, as part of PR automation effort. Extended the pr-validation.yml to call the GitHub API for reviewer assignment on every opened PR.
+stack: GitHub Actions, GitHub API, GitHub Copilot
+
 ## Experience
 
 ### Rakuten France
@@ -273,6 +343,13 @@ bullets:
   - [devops] Configuré la service discovery Consul avec health checks pour les services Docker et contribué aux pipelines GitHub Actions avec gates de promotion (Img2Prod)
   - [devops,fullstack] Intégré des dashboards Grafana/Prometheus pour la supervision du système LLM en production et Kibana pour les logs applicatifs
   - [backend,fullstack] Développé les APIs REST Java 17 / Spring Boot et interfaces Next.js / TypeScript SSR dans une architecture microservices de 50+ services (REST, RabbitMQ)
+  - [frontend,fullstack] Migrated the 50-package monorepo to ESLint v9 flat config — rewrote the shared eslint-config-rakuten package from scratch and rolled out eslint.config.mjs across every package, unblocking the CI pipeline
+  - [frontend,fullstack] Built two net-new MUI components including Jest and Storybook interaction tests
+  - [frontend,fullstack] Architected MarketplaceContext (provider + feature flags + locale detectors) in tolgee-provider for marketplace-scoped i18n, and built the MarketingBanner component with MSW migration from fetch-mock in Storybook
+  - [frontend,fullstack] Created the DSM Typography component mapping 130+ Figma design tokens to CSS custom properties, establishing the first token-driven component in @rakutenfrance/mui
+  - [frontend,fullstack,devops] Built the @rakutenfrance monorepo PR validation GitHub Actions workflow from scratch — headless Cypress + Jest orchestration, live test summaries posted as PR comments via GitHub API, and deleted 353 lines of legacy Jenkinsfiles
+  - [frontend,fullstack] Fixed a concurrency race condition in gtm-provider causing duplicate analytics API calls under simultaneous sendEvent executions, adding a Cypress regression guard
+  - Restored VS Code "jump to source" navigation to TypeScript source files across all 49 packages by fixing declarationMap inheritance in the shared tsconfig.base.json
 
 ### Alwasaet
 role: Full Stack Developer (Full-time, Remote)
@@ -414,3 +491,29 @@ Arabic: native
 - IELTS 7.5 = C1 anglais — équipes internationales sans problème
 - Ne jamais mentionner le salaire dans le CV
 - Toujours inclure Recrovia sauf si le rôle ne valorise pas les side projects
+
+### [PP100] Frontend Mentoring & Code Review Leadership
+tags: mentoring, onboarding, code review, team leadership, knowledge transfer, frontend
+scope: work
+impact: Developed and delivered onboarding sessions and conducted rigorous code reviews to accelerate junior developer and intern autonomy on the c2c-fo frontend application.
+context: As primary frontend owner, led structured onboarding covering app scope, core modules, technical stack, and non-trivial implementation decisions. Conducted detailed code reviews with explicit feedback on team practice alignment and technical approach decisions.
+stack: frontend
+
+
+
+### [PP104] Cross-functional design reviews
+tags: collaboration, technical leadership, design systems, stakeholder management, documentation
+scope: work
+impact: Aligned product decisions across PM, design, and engineering by conducting structured feasibility reviews and technical documentation, ensuring implementation clarity and component reuse.
+context: At Rakuten France, collaborated with product managers and designers throughout the feature development lifecycle—from requirements scoping through post-design review—to validate technical feasibility and optimize architectural choices.
+stack: design systems, component libraries
+
+
+
+### [PP043] SQL Query Optimization
+tags: sql, database, performance, optimization, orm, reporting, indexing
+scope: work
+impact: Optimized SQL queries across projects ranging from large-scale (Rakuten France) to smaller systems, eliminating N+1 query patterns and implementing multi-table joins with strategic indexing.
+context: At Rakuten France, collaborated with DBAs on query optimization; on smaller projects, independently managed full SQL optimization including index strategies and aggregated reporting queries.
+stack: SQL, ORM
+
